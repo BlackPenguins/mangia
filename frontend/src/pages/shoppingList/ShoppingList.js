@@ -8,6 +8,7 @@ import ShoppingListTable from './ShoppingListItemTable';
 import StoreFilters from './StoreFilters';
 import { useAuth } from '@blackpenguins/penguinore-common-ext';
 import ShoppingListExtra from './ShoppingListExtra';
+import { Plus, PlusCircle, ShoppingCart } from 'react-feather';
 
 const ShoppingList = () => {
 	const authContext = useAuth();
@@ -78,33 +79,32 @@ const ShoppingList = () => {
 	
 	return (
 		<section className="hero">
-			<div className="container">
-				<div className="section-title">
-					<h2>Shopping List ({totalUncheckedShoppingItems})</h2>
-				</div>
+
+			<div className="section-title">
+				<h2>Shopping List  ({totalUncheckedShoppingItems})</h2>
+			</div>
+
+ 			<main className="container shopping-content">
 
 				{authContext.isAdmin && (
-					<Row>
-						<Col lg={3}></Col>
-						<Col lg={9}>
-							<div className="shopping-list-button">
-								<Button onClick={buildShoppingList} className="mangia-btn success">
-									Build Shopping List
-								</Button>
-							</div>
-						</Col>
-					</Row>
+					<button onClick={buildShoppingList}  className="build-shopping-button">
+						<PlusCircle />
+						<span>BUILD SHOPPING LIST</span>
+					</button>
 				)}
 
 				<Row>
 					<Col lg={3}>
-						<StoreFilters stores={stores} selectedStore={selectedStore} setSelectedStore={setSelectedStore} setCheckedForStore={setCheckedForStore} />
-						<ShoppingListControls
-							showCheckedItems={showCheckedItems}
-							setShowCheckedItems={setShowCheckedItems}
-							showPrices={showPrices}
-							setShowPrices={setShowPrices}
-						/>
+
+						<div className="hero__categories stores-card">
+							<StoreFilters stores={stores} selectedStore={selectedStore} setSelectedStore={setSelectedStore} setCheckedForStore={setCheckedForStore} />
+							<ShoppingListControls
+								showCheckedItems={showCheckedItems}
+								setShowCheckedItems={setShowCheckedItems}
+								showPrices={showPrices}
+								setShowPrices={setShowPrices}
+							/>
+						</div>
 					</Col>
 					<Col lg={9}>
 						<ShoppingListTable
@@ -122,7 +122,7 @@ const ShoppingList = () => {
 						<ShoppingListExtra showCheckedItems={showCheckedItems}/>
 					</Col>
 				</Row>
-			</div>
+			</main>
 		</section>
 	);
 };

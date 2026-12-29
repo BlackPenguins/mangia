@@ -97,9 +97,12 @@ const FridgeModal = () => {
 
     return (
         <>
-            <Button onClick={openModal} className="mangia-btn info">
-                <Kitchen/> <span className='non-mobile'>Fridge</span>
-            </Button>
+            <div>
+                <Button onClick={openModal} className="menu-btn mangia-btn info">
+                    <Kitchen/> 
+                </Button>
+                <span>Fridge</span>
+            </div>
             {modal}
         </>
     )

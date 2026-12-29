@@ -1,29 +1,47 @@
+import { Eye, Tag } from 'react-feather';
 import { FormGroup, Input, Label } from 'reactstrap';
 
 const ShoppingListControls = ({ showCheckedItems, setShowCheckedItems, showPrices, setShowPrices }) => {
 	return (
-		<span className="hide-checked-items">
-			<FormGroup switch>
-				<Input
-					type="switch"
-					checked={showCheckedItems}
-					onChange={() => {
-						setShowCheckedItems(!showCheckedItems);
-					}}
-				/>
-				<Label check>Show Checked Items</Label>
-			</FormGroup>
-			<FormGroup switch>
-				<Input
-					type="switch"
-					checked={showPrices}
-					onChange={() => {
+
+		<section className="shopping-options">
+
+			<label className="shopping-option">
+				<input type="checkbox" onChange={() => {
+					setShowCheckedItems(!showCheckedItems);
+				}}/>
+
+				<span className="fake-switch">
+					<span />
+				</span>
+
+				<Eye />
+
+				<div>
+					<strong>Show Checked Items</strong>
+					<span>Show items that have already been checked off</span>
+				</div>
+			</label>
+
+
+			<label className="shopping-option">
+				<input type="checkbox" onChange={() => {
 						setShowPrices(!showPrices);
-					}}
-				/>
-				<Label check>Show Prices</Label>
-			</FormGroup>
-		</span>
+					}}/>
+
+				<span className="fake-switch">
+					<span />
+				</span>
+
+				<Tag />
+
+				<div>
+					<strong>Show Prices</strong>
+					<span>See prices at various stores (if available)</span>
+				</div>
+			</label>
+
+		</section>
 	);
 };
 

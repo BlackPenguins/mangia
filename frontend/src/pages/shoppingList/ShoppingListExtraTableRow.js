@@ -46,7 +46,7 @@ const ShoppingListExtraTableRow = ({ item, showCheckedItems, tokenFromStorage, f
 
 	return (
 		<Row className={classes.join(' ')}>
-			<Col className="check-col col" lg={1} sm={2} xs={2}>
+			<Col className="check-col col" lg={1} md={1} sm={1} xs={1}>
 			{authContext.isAdmin && (
 				<Input
 					checked={isChecked}
@@ -57,7 +57,7 @@ const ShoppingListExtraTableRow = ({ item, showCheckedItems, tokenFromStorage, f
 				/>
 			)}
 			</Col>
-			<Col className="name-col col" lg={9} sm={6} xs={6}>
+			<Col className="name-col col" lg={9} md={9} sm={7} xs={7}>
 				{!editMode && item.Name}
 				{editMode && <Input
 						enterKeyHint='done'
@@ -78,12 +78,12 @@ const ShoppingListExtraTableRow = ({ item, showCheckedItems, tokenFromStorage, f
 					/>
 				}
 			</Col>
-			<Col className="name-col col" lg={1} sm={2} xs={2}>
+			<Col className="count-col col" lg={1} md={1} sm={2} xs={2}>
 				<Button color='link' inline onClick={() => handleEditButton()}>
 					<Edit />
 				</Button>
 			</Col>
-			<Col className="name-col col" lg={1} sm={2} xs={2}>
+			<Col className="count-col col" lg={1} md={1} sm={2} xs={2}>
 				<Button color='link' inline onClick={() => handleSwapButton(item.ShoppingListExtraID)}>
 					<SwapVert />
 				</Button>

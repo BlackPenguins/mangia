@@ -1,4 +1,4 @@
-import { Settings, Trash } from 'react-feather';
+import { Calendar, Settings, Trash } from 'react-feather';
 import { Button, Col, Row } from 'reactstrap';
 import FilteredRecipes from 'components/Recipes/FilteredRecipes';
 import RecipeRow from 'components//Recipes/RecipeRow';
@@ -75,8 +75,8 @@ const ChangeButton = ({ fetchMenu, menu, page, availableSwapDays }) => {
 	return (
 		<>
 			{modal}
-			<span className="day-settings">
-				<Settings onClick={openModal} />
+			<span className="calendar-icon">
+				<Calendar onClick={openModal} />
 			</span>
 		</>
 	);

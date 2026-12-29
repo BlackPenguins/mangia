@@ -170,7 +170,7 @@
 	}
 }
 
-.v-product .text .bottom-area span {
+.v-product .px-3 .bottom-area span {
 	color: #fff;
 	width: 100%;
 	background: #82ae46;
@@ -183,48 +183,48 @@
 	border-radius: 50%;
 }
 
-.v-product .text .bottom-area span:hover {
+.v-product .px-3 .bottom-area span:hover {
 	cursor: pointer;
 }
 
-.v-product .text .bottom-area span.skip-button {
+.v-product .px-3 .bottom-area span.skip-button {
 	background: #ae4646;
 }
 
-.v-product .text .bottom-area span.skip-button:hover {
+.v-product .px-3 .bottom-area span.skip-button:hover {
 	background: #d68585;
 }
 
-.v-product .text .bottom-area span.made-button {
+.v-product .px-3 .bottom-area span.made-button {
 	background: #6e46ae;
 }
 
-.v-product .text .bottom-area span.made-button:hover {
+.v-product .px-3 .bottom-area span.made-button:hover {
 	background: #a47ecf;
 }
 
-.v-product .text .bottom-area span.reroll-button {
+.v-product .px-3 .bottom-area span.reroll-button {
 	background: #222222;
 }
 
-.v-product .text .bottom-area span.reroll-button:hover {
+.v-product .px-3 .bottom-area span.reroll-button:hover {
 	background: #727272;
 }
 
-.v-product .text .bottom-area span.leftovers-button {
+.v-product .px-3 .bottom-area span.leftovers-button {
 	background: #2a2f6d;
 }
 
-.v-product .text .bottom-area span.leftovers-button:hover {
+.v-product .px-3 .bottom-area span.leftovers-button:hover {
 	background: #6065aa;
 }
 
-.v-product .text .bottom-area span:hover {
+.v-product .px-3 .bottom-area span:hover {
 	background: #a0c074;
 	cursor: pointer;
 }
 
-.v-product .text .bottom-area .m-auto {
+.v-product .tpx-3ext .bottom-area .m-auto {
 	margin: 0 auto;
 }
 .v-product:hover {

@@ -6,7 +6,9 @@ import useAddRecipeModal from 'components/Settings/useAddRecipeModal';
 import useImportRecipeModal from 'components/Settings/ImportRecipeModal';
 import { Col, Row } from 'reactstrap';
 
-const Header = () => {
+import './Header.scss'
+
+const HamburgerNavigation__Legacy = () => {
 	const authContext = useAuth();
 	const navigate = useNavigate();
 
@@ -101,7 +103,6 @@ const Header = () => {
 			{addModal}
 			<div className={overlayClasses.join(' ')} onClick={() => setShowSidebar(false)}></div>
 			<div className={sidebarClasses.join(' ')}>
-				<div className="humberger__menu__logo">MANGIA!</div>
 				<div className="humberger__menu__widget">
 					<div className="header__top__right__auth">
 						<LoginDisplay onLoginHandler={() =>  setShowSidebar(false)}/>
@@ -129,18 +130,10 @@ const Header = () => {
 							<nav className="header__menu">{links}</nav>
 						</Col>
 					</Row>
-					<div
-						className="humberger__open"
-						onClick={() => {
-							setShowSidebar(true);
-						}}
-					>
-						<Menu />
-					</div>
 				</div>
 			</header>
 		</>
 	);
 };
 
-export default Header;
+export default HamburgerNavigation__Legacy;

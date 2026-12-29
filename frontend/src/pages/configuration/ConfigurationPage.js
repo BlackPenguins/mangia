@@ -6,11 +6,10 @@ import { Col, Row } from 'reactstrap';
 const ConfigurationPage = () => {
 	return (
 		<section className="hero">
+			<div className="section-title">
+				<h2>Configuration</h2>
+			</div>
 			<div className="container">
-				<div className="section-title">
-					<h2>Configuration</h2>
-				</div>
-
 				<Row>
 					<Col lg={3}>
 						<div className="hero__categories">

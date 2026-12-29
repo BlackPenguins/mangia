@@ -24,20 +24,21 @@ export const NewItemInput = ({ tokenFromStorage, fetchShoppingListExtras, isWish
 
 	return (
 		<Row className="add-config-button">
-			<Col lg={2}>
-				<Button onClick={onAddHandler} className="mangia-btn add-item-button">
+			<Col lg={12}>
+				<button onClick={onAddHandler}   className="build-shopping-button">
 					<PlusCircle />
-				</Button>
+					<span>ADD ITEM</span>
+				</button>
 			</Col>
-			<Col lg={10}>
-				<div className="form-floating notes">
+
+			<Col lg={12}>
 					<Input
 						enterKeyHint="done"
 						innerRef={inputRef}
 						className="editInput"
 						id="edit-name"
 						type="text"
-						placeholder="Name"
+						style={{'padding': '30px'}}
 						onChange={(e) => {
 							setValue(e.target.value);
 						}}
@@ -49,8 +50,6 @@ export const NewItemInput = ({ tokenFromStorage, fetchShoppingListExtras, isWish
 						}}
 						value={value}
 					/>
-					<label htmlFor="edit-name">New Item</label>
-				</div>
 			</Col>
 		</Row>
 	);

@@ -4,20 +4,16 @@ import PriceInput from './PriceInput';
 import { useAuth } from '@blackpenguins/penguinore-common-ext';
 import { ProductionQuantityLimits } from '@mui/icons-material';
 
-// 6 header
 const CHECKBOX_WIDTH = 1
-const NAME_WIDTH = 5;
-
-// 6 header
+const NAME_WIDTH = 9;
 const RECIPE_COUNT_WIDTH = 1;
-const STORE_PRICES_SECTION_WIDTH = 5;
+const BUTTON_WIDTH = 1;
+const STORE_PRICES_SECTION_WIDTH = 12;
 
-// 10 header
-const MOBILE_CHECKBOX_WIDTH = 2;
-const MOBILE_NAME_WIDTH = 7;
-
-// 2 header
-const MOBILE_RECIPE_COUNT_WIDTH = 3;
+const MOBILE_CHECKBOX_WIDTH = 1;
+const MOBILE_NAME_WIDTH = 9;
+const MOBILE_RECIPE_COUNT_WIDTH = 1;
+const MOBILE_BUTTON_WIDTH = 1;
 const MOBILE_STORE_PRICES_SECTION_WIDTH = 12;
 
 const ShoppingListTableRow = ({
@@ -81,22 +77,10 @@ const ShoppingListTableRow = ({
 	}
 
 
-
-	let countWidth;
-	let mobileCountWidth;
-	if (!showPrices) {
-		countWidth = RECIPE_COUNT_WIDTH + STORE_PRICES_SECTION_WIDTH;
-		mobileCountWidth = MOBILE_RECIPE_COUNT_WIDTH + MOBILE_STORE_PRICES_SECTION_WIDTH;
-	} else {
-		countWidth = RECIPE_COUNT_WIDTH;
-		mobileCountWidth = MOBILE_RECIPE_COUNT_WIDTH;
-	}
-
-
 	return (
 		<>
 		<Row className={classes.join(' ')}>
-			<Col className="check-col col" lg={CHECKBOX_WIDTH} sm={MOBILE_CHECKBOX_WIDTH} xs={MOBILE_CHECKBOX_WIDTH}>
+			<Col className="check-col col" lg={CHECKBOX_WIDTH} md={CHECKBOX_WIDTH} sm={MOBILE_CHECKBOX_WIDTH} xs={MOBILE_CHECKBOX_WIDTH}>
 				{authContext.isAdmin && (
 					<Input
 						checked={isChecked}
@@ -104,24 +88,35 @@ const ShoppingListTableRow = ({
 							setValue(!isChecked);
 						}}
 						type="checkbox"
+						className='item-checkbox'
 					/>
 				)}
 			</Col>
-			<Col className="name-col col" lg={NAME_WIDTH} sm={MOBILE_NAME_WIDTH} xs={MOBILE_NAME_WIDTH}>
-				{ingredient.amount} {ingredient.name}
+			<Col className="name-col col" lg={NAME_WIDTH} md={NAME_WIDTH} sm={8} xs={8}>
+
+				<div className="shopping-list-item-info">
+					<strong>{ingredient.amount} {ingredient.name}</strong>
+					<span>{ingredient.recipeNames}</span>
+				</div>
+								
 				{ingredient?.isMissingUnits === 1 && (
 					<span className='missing-units'>
 						Missing Units
 					</span>
 				)}
 			</Col>
-			<Col className="count-col col" lg={countWidth} sm={mobileCountWidth} xs={mobileCountWidth}>
+
+			<Col className="count-col col" lg={RECIPE_COUNT_WIDTH} md={RECIPE_COUNT_WIDTH} sm={MOBILE_RECIPE_COUNT_WIDTH} xs={MOBILE_RECIPE_COUNT_WIDTH}>
 				{!showPrices && (
 					<div>
 						{ingredient.recipeCount}
-						<span className='recipeNames'>{ingredient.recipeNames}</span>
-						<OutOfStockButton tokenFromStorage={tokenFromStorage} selectedStore={selectedStore} ingredient={ingredient} setCheckedForStore={setCheckedForStore} markIngredientAvailabilityHandler={markIngredientAvailabilityHandler}/>
 					</div>
+				)}
+			</Col>
+
+			<Col className="count-col col" lg={BUTTON_WIDTH} md={BUTTON_WIDTH} sm={2} xs={2}>
+				{!showPrices && (
+						<OutOfStockButton tokenFromStorage={tokenFromStorage} selectedStore={selectedStore} ingredient={ingredient} setCheckedForStore={setCheckedForStore} markIngredientAvailabilityHandler={markIngredientAvailabilityHandler}/>
 				)}
 			</Col>
 
@@ -135,11 +130,6 @@ const ShoppingListTableRow = ({
 					</Row>
 				</Col>
 			)}
-		</Row>
-		<Row className={classes.join(' ')}>
-			<Col className='col col-border' lg={12}>
-				<span className='recipeNames'>{ingredient.recipeNames}</span>
-			</Col>
 		</Row>
 		</>
 	);
@@ -158,9 +148,9 @@ const OutOfStockButton = ({markIngredientAvailabilityHandler, selectedStore, ing
 	}
 
 	return (
-		<Button className='out-of-stock-btn' color='link' inline onClick={() => handleOutOfStockButton(ingredient.ingredientTagID)}>
+		<span className='out-of-stock-btn item-action' color='link' inline onClick={() => handleOutOfStockButton(ingredient.ingredientTagID)}>
 			<ProductionQuantityLimits />
-		</Button>
+		</span>
 	)
 }
 const updateShoppingList = async (shoppingListItemID, isChecked, tokenFromStorage, updateShoppingListWithServerData) => {

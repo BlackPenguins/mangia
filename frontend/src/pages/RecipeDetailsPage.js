@@ -2,10 +2,11 @@ import { useCallback, useContext, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import './RecipeDetailsPage.scss';
-import { Button, Col, Row } from 'reactstrap';
+import '../components/Common/Common.scss';
+import { Button, Card, CardBody, CardHeader, Col, Row } from 'reactstrap';
 import Rating from '../components/Settings/Rating';
 import { formatDistance } from 'date-fns';
-import { Edit, Tag, Trash2 } from 'react-feather';
+import { BookOpen, Calendar, ChevronLeft, CloudSnow, Edit, List, Square, Tag, Thermometer, Trash2 } from 'react-feather';
 import useWakeLock from '../components/Common/useWakeLock';
 import LoadingText from '../components/Common/LoadingText';
 import { PrepTimeLabel, ThumbnailPreview } from './edit/RecipeEditPage';
@@ -15,6 +16,7 @@ import { useAuth, useBetterModal } from '@blackpenguins/penguinore-common-ext';
 import { useThumbnailBackgroundStyle } from 'components/Recipes/RecipeRow';
 import { TZDate } from '@date-fns/tz';
 import { TagDisplay } from 'components/Recipes/RecipeCard';
+import { AcUnit, ArrowRight, Book, CalendarMonth, CalendarMonthOutlined, ChevronRight, Circle, CircleRounded, FireExtinguisher, Fireplace, FoodBank, HeatPump, HistoryEdu, HourglassBottom, Image, Lightbulb, LocalGroceryStore, MenuBook, RadioButtonChecked, Restaurant, Scale, Schedule, ShoppingBasket, SportsVolleyball, TagOutlined, TagRounded, WbSunny, WbTwilight } from '@mui/icons-material';
 
 const RecipeDetailsPage = () => {
 	// Keep screen alive on mobile phones on this page
@@ -52,39 +54,29 @@ const RecipeDetailsPage = () => {
 		);
 	} else {
 		return (
-			<section className="hero">
-				<div className="container recipe-details-container">
-					<RecipeTitle recipe={recipe} />
-					<Row className="topSection">
+			<section className="hero mangia-recipe-details">
+				<RecipeTitle recipe={recipe} />
+				<div className="recipe-details-container">
+					<Row>
 						<Col lg={4}>
 							<HeaderImage recipe={recipe} />
 						</Col>
 						<Col lg={8}>
-							<Statistics recipe={recipe} book={book} />
+							<MetadataBar recipe={recipe} book={book} />
 						</Col>
 					</Row>
-					<Row className="mainSection">
-						<Col lg={4}>
-							<Ingredients ingredients={recipe?.ingredients} />
-						</Col>
-						<Col lg={8}>
-							<StepGroups stepGroups={recipe?.stepGroups} />
-							{recipe.thumbnails &&
-								recipe.thumbnails.map((thumbnail) => {
-									if (thumbnail.IsPrimary === 1) {
-										// We already show it in the main thumbnail
-										return null;
-									} else {
-										return <ThumbnailPreview key={thumbnail.ThumbnailID} thumbnail={thumbnail} canEdit={false} />;
-									}
-								})}
-						</Col>
-					</Row>
-					<Notes icon={<span className='section-icon'>&#128466;</span>} title="Notes" notes={recipe?.Notes} />
-					<Notes icon={<span className='section-icon'>&#128298;</span>} title="Day Preparation" notes={recipe?.DayPrep} />
 
-					<History history={recipe?.history} />
-					<LinkedRecipes links={recipe?.links} />
+
+					<main className="recipe-content">
+						<Ingredients ingredients={recipe?.ingredients}/>
+						<Steps stepGroups={recipe.stepGroups}/>
+						<Notes notes={recipe?.Notes}/>
+						<Row className="recipe-extra-sections">
+							<History history={recipe?.history}/>
+							<RelatedRecipes links={recipe?.links}/>
+						</Row>
+						<Thumbnails thumbnails={recipe.thumbnails}/>
+					</main>
 
 					<Controls recipe={recipe} />
 				</div>
@@ -92,6 +84,244 @@ const RecipeDetailsPage = () => {
 		);
 	}
 };
+
+const Ingredients = ( {ingredients} ) => {
+	return (
+		<section>
+			<Card className="recipe-extra-card">
+				<CardHeader className="recipe-extra-header">
+					<div className="section-title-2">
+						<LocalGroceryStore />
+						<h2>Ingredients</h2>
+					</div>
+				</CardHeader>
+
+
+				<CardBody className="ingredients-list">
+					{ingredients.map((ingredient) => {
+
+						const classes= ['ingredient-row-2'];
+
+						if (ingredient.tagID != null) {
+							classes.push('tagged');
+						}
+
+						if( ingredient?.isMissingUnits === true ) {
+							classes.push('missing-units-2');
+						}
+
+						return (
+							<label
+								className={classes.join(' ')}
+								key={ingredient.name}
+							>
+								<span className="ingredient-quantity">
+									{ingredient.quantity} {ingredient.unit}
+								</span>
+
+								<span className="ingredient-name">
+									{ingredient.ingredient}
+								</span>
+							</label>
+						);
+				})}
+				</CardBody>
+			</Card>
+		</section>
+	);
+}
+
+const Steps = ( {stepGroups} ) => {
+	return stepGroups.map((stepGroup, index) => {
+		const steps = stepGroup?.steps?.split("\n").filter( s => !!s);
+		const totalSteps = steps?.length || 0;
+
+		return (
+			<section>
+				<Card className="recipe-extra-card">
+					<CardHeader className="recipe-extra-header">
+						<div className="section-title-2">
+							<List />
+							<h2>{stepGroup.header || "Steps"}</h2>
+							
+						</div>
+						<span className="steps-count">
+							{totalSteps} steps
+						</span>
+					</CardHeader>
+
+					<CardBody>
+						<div className="steps-list">
+							{steps?.map((step, stepNumber) => (
+								<div className="step-row" key={index}>
+									<span className="step-number">
+										{stepNumber + 1}
+									</span>
+									<p>{step}</p>
+								</div>
+							))}
+						</div>
+					</CardBody>
+				</Card>
+			</section>
+		);
+	})
+}
+
+const Notes = ( {notes} ) => {
+	const noteLines = notes?.split('\n').filter( n => !!n);
+
+	if( !noteLines || noteLines.length == 0 ) {
+		return null;
+	}
+
+	return (
+		<section>
+				<Card className="recipe-extra-card">
+					<CardHeader className="recipe-extra-header">
+						<div className="section-title-2">
+							<List />
+							<h2>Notes</h2>
+						</div>
+						<span className="steps-count">
+							{noteLines?.length} notes
+						</span>
+					</CardHeader>
+
+					<CardBody>
+						<div className="steps-list">
+							{noteLines.map((note, index) => (
+								<div className="step-row" key={index}>
+									<span>
+										<ChevronRight/>
+									</span>
+									<p>{note}</p>
+								</div>
+							))}
+						</div>
+				</CardBody>
+			</Card>
+		</section>
+	)
+}
+
+const History = ( {history} ) => {
+	return (
+		<Col md="6">
+			<Card className="recipe-extra-card">
+				<CardHeader className="recipe-extra-header">
+					<div className="section-title-2">
+						<CalendarMonthOutlined />
+						<h2>Made History</h2>
+					</div>
+				</CardHeader>
+
+				<CardBody className="history-list">
+					{!history || history.length === 0 &&  (
+						<div className="history-item">
+							<div className="history-dot"/>
+							<div>
+								<strong>None</strong>
+							</div>
+						</div>
+					)}
+
+					{history &&
+						history.map((historyItem) => {
+							let date;
+							if( historyItem.hasNoDate) {
+								date = `Week of ${historyItem.date}`;
+							} else {
+								date = historyItem.date;
+							}
+							const classes = ['history-item'];
+
+							if( !historyItem.IsMade ) {
+								classes.push('not-made');
+							}
+
+							return (
+								<div key={date} className={classes.join(" ")}>
+									<div className="history-dot"/>
+									<div>
+										<strong>{date}</strong>
+										<span>{historyItem.IsMade ? "Made" : "Planned"}</span>
+									</div>
+								</div>
+							);
+						}
+					)}
+				</CardBody>
+			</Card>
+		</Col>
+	)
+}
+
+const RelatedRecipes = ( {links} ) => {
+	return (
+		<Col md="6">
+			<Card className="recipe-extra-card">
+				<CardHeader className="recipe-extra-header">
+					<div className="section-title-2">
+						<BookOpen />
+						<h2>Related Recipes</h2>
+					</div>
+				</CardHeader>
+
+				<CardBody className="related-recipes">
+					{!links || links.length === 0 &&  (
+						<a href="#" className="related-recipe">
+							<span>None</span>
+						</a>
+					)}
+
+					{links &&
+						links.map((link) => {
+							return (
+								<a key={link.recipeID} href={`/recipe/${link.recipeID}`} className="related-recipe">
+									<span>{link.name}</span>
+									<ChevronRight />
+								</a>
+							);
+						}
+					)}
+				</CardBody>
+			</Card>
+		</Col>
+	);
+}
+
+const Thumbnails = ( {thumbnails} ) => {
+	const thumbnailsFiltered = thumbnails.filter( t => t.IsPrimary !== 1);
+
+	if( !thumbnailsFiltered || thumbnailsFiltered.length === 0 ) {
+		return null;
+	}
+
+	return (
+		<section>
+			<Card className="recipe-extra-card">
+				<CardHeader className="recipe-extra-header">
+					<div className="section-title-2">
+						<Image />
+						<h2>Thumbnails</h2>
+					</div>
+					<span className="steps-count">
+						{thumbnailsFiltered.length} images
+					</span>
+				</CardHeader>
+
+				<CardBody>
+					<div className="steps-list">
+						{thumbnailsFiltered.map((thumbnail) => {
+							return <ThumbnailPreview key={thumbnail.ThumbnailID} thumbnail={thumbnail} canEdit={false} />;
+						})}
+					</div>
+				</CardBody>
+			</Card>
+		</section>
+	)
+}
 
 const RecipeTitle = ({ recipe }) => {
 	const menuContext = useContext(MenuContext);
@@ -116,11 +346,6 @@ const RecipeTitle = ({ recipe }) => {
 					<h2>{recipe.Name}</h2>
 				</span>
 				<MenuButton isMenuRecipe={isMenuRecipe} label="Next" action={() => menuContext.redirectToNextRecipeHandler(recipeID)} />
-			</div>
-
-			<div className='recipe-menu-buttons'>
-				<MenuButton isMenuRecipe={isMenuRecipe} isMobile label="<" action={() => menuContext.redirectToPreviousRecipeHandler(recipeID)} />
-				<MenuButton isMenuRecipe={isMenuRecipe} isMobile label=">" action={() => menuContext.redirectToPreviousRecipeHandler(recipeID)} />
 			</div>
 
 			<MenuAnnouncements menuContext={menuContext} recipeID={recipeID}/>
@@ -165,71 +390,87 @@ const MenuButton = ({ isMenuRecipe, label, isMobile, action }) => {
 	);
 };
 
-const Statistics = ({ recipe, book }) => {
+const MetadataBar = ( {recipe, book} )=> {
 	const lastMadeDateUTC = new Date(recipe.lastmade);
 
 	const lastMadeDate = new TZDate(lastMadeDateUTC, 'America/New_York');
 
 	const days = formatDistance(lastMadeDate, new Date(), { addSuffix: true });
 
-	const categoryLabel = !recipe.Category ? <span className='uncategorized'>Uncategorized</span> : recipe.Category;
-
 	const recipeTags = recipe?.tags;
 
-	return (
-		<div className="quick-facts">
-			{recipeTags.length > 0 && (
-				<div className="tag-container">
-					{recipeTags.map((tag, index) => {
-						return <TagDisplay key={index} tag={tag}/>
-					})}
-				</div>
-			)}
+	const bookDetails = book && `${book.Name} (Page ${recipe.Page})` || "---";
+	const preheatDetails = recipe.Preheat && `${recipe.Preheat}°F` || "---";
+	const prepDetails = recipe.DayPrep || "---";
+	const defrostDetails = recipe.Defrost || "---";
+	const prepTimeDetails = recipe.PrepTime || "---";
 
-			<Description description={recipe?.Description} />
-			<div>
-				<span className='label'><span className='section-icon'>&#x1F4C2;</span> Category:</span> {categoryLabel}
-			</div>
-			{recipe?.lastmade && (
-				<div>
-					<span className="label"><span className='section-icon'>&#x1F552;</span> Last Made:</span> {days}
-				</div>
-			)}
-			{book && (
-				<>
-					<div>
-						<span className="label"><span className='section-icon'>&#x1F4D6;</span> Book:</span> {book.Name} (Page {recipe.Page})
-					</div>
-				</>
-			)}
-			{recipe?.Protein && (
-				<div>
-					<span className="label"><span className='section-icon'>&#127831;</span> Protein:</span> {recipe.Protein}
-				</div>
-			)}
-			{recipe?.Defrost && (
-				<div>
-					<span className="label"><span className='section-icon'>&#129482;</span> Defrost:</span> {recipe.Defrost}
-				</div>
-			)}
-			{recipe?.PrepTime && (
-				<div>
-					<span className="label"><span className='section-icon'>&#8987;</span> Prep Time:</span> <PrepTimeLabel value={recipe.PrepTime} />
-				</div>
-			)}
-			{recipe?.Preheat > 0 && (
-				<div>
-					<span className="label"><span className='section-icon'>&#128293;</span> Preheat Temp:</span> {recipe.Preheat}&deg;
-				</div>
-			)}
-			{recipe?.URL && (
-				<div>
-					<span className="label"><span className='section-icon'>&#x1F517;</span> URL:</span> <a href={recipe.URL}>{recipe.URL}</a>
-				</div>
-			)}
-		</div>
-	);
-};
+	return (
+		 <Row className="recipe-metadata">
+
+            <Col xs="6" md="4" className="recipe-info-item">
+                <CalendarMonth />
+                <div>
+                    <strong>Last Made</strong>
+                    <span>{days}</span>
+                </div>
+            </Col>
+
+            <Col xs="6" md="4" className="recipe-info-item">
+                <MenuBook />
+                <div>
+                    <strong>Book</strong>
+                    <span>{bookDetails}</span>
+                </div>
+            </Col>
+
+            <Col xs="6" md="4" className="recipe-info-item">
+                <WbTwilight />
+                <div>
+                    <strong>Preparation</strong>
+                    <span>{prepDetails}</span>
+                </div>
+            </Col>
+
+            <Col xs="6" md="4" className="recipe-info-item">
+                <AcUnit />
+                <div>
+                    <strong>Defrost</strong>
+                    <span>{defrostDetails}</span>
+                </div>
+            </Col>
+
+            <Col xs="6" md="4" className="recipe-info-item">
+                <HourglassBottom />
+                <div>
+                    <strong>Prep Time</strong>
+                    <span>{prepTimeDetails}</span>
+                </div>
+            </Col>
+
+            <Col xs="6" md="4" className="recipe-info-item">
+                <Thermometer />
+                <div>
+                    <strong>Preheat Temp</strong>
+                    <span>{preheatDetails}</span>
+                </div>
+            </Col>
+
+            <Col xs="12" className="recipe-info-item">
+                <Tag />
+                <div>
+                    <strong>Tags</strong>
+                    <div className="recipe-tags">
+						{recipeTags.map((tag, index) => {
+							return <span>{tag.Name}</span>
+						})}
+                    </div>
+                </div>
+            </Col>
+
+		</Row>
+	)
+}
 
 const Controls = ({ recipe }) => {
 	const authContext = useAuth();
@@ -257,183 +498,25 @@ const Controls = ({ recipe }) => {
 		</>
 	);
 };
+
 const HeaderImage = ({ recipe }) => {
+	const categoryLabel = !recipe.Category ? <span className='uncategorized'>Uncategorized</span> : recipe.Category;
 	const thumbnailStyle = useThumbnailBackgroundStyle(recipe, false);
 
 	return (
-		<a href={thumbnailStyle.thumbnailImageURL} target='_blank' rel="noreferrer">
-			<div style={thumbnailStyle} className="thumbnail-container">
-				<NewArrivalTag recipe={recipe} />
-				<Rating rating={recipe?.Rating} size="30" />
+		<div className='recipe-hero'>
+			<img src={thumbnailStyle.thumbnail} alt={recipe.name} />
+
+			<NewArrivalTag recipe={recipe} />
+			<Rating rating={recipe?.Rating} size="30" />
+			<div className="hero-category">
+				<Restaurant />
+				<span>{categoryLabel}</span>
 			</div>
-		</a>
-	);
-};
-
-const Description = ({ description }) => {
-	return <div className="description">{description}</div>;
-};
-
-const Ingredients = ({ ingredients }) => {
-	if (ingredients?.length === 0) {
-		return null;
-	}
-	return (
-		<div className="ingredients">
-			<h4><span className='section-icon'>&#x1F955;</span>Ingredients</h4>
-			<ul>
-				{ingredients &&
-					ingredients.map((ingredient, index) => {
-
-						const classes = [];
-						if (ingredient.tagID != null) {
-							classes.push('tagged');
-						}
-
-						let ingredientDisplay;
-
-						if( ingredient.quantity == null) {
-							ingredientDisplay = ingredient.name;
-						} else {
-							ingredientDisplay = (
-								<>
-									<b>{ingredient.quantity} {ingredient.unit}</b>
-									&nbsp;{ingredient.ingredient}
-								</>
-							);
-						}
-
-						return (
-							<li className={classes.join(' ')} key={index}>
-								{ingredientDisplay}
-
-								{ingredient?.isMissingUnits === true && (
-									<span className='missing-units'>
-										Missing Units
-									</span>
-								)}
-
-							</li>
-						);
-					})}
-			</ul>
 		</div>
 	);
 };
 
-const StepGroups = ({ stepGroups }) => {
-	if (stepGroups?.length === 0) {
-		return null;
-	}
-
-	return stepGroups.map( (stepGroup) => {
-		return (
-			<div key={stepGroup.id} className="steps">
-				<h4><span className='section-icon'>&#x1F4DD;</span>{stepGroup.header || "Steps"}</h4>
-				<StepGroup stepGroup={stepGroup}/>
-			</div>
-		);
-	});
-};
-
-const StepGroup = ({ stepGroup }) => {
-	if (stepGroup.steps?.length === 0 || stepGroup.steps == null) {
-		return null;
-	}
-
-	return stepGroup.steps.split("\n").filter( s => !!s).map((step, stepNumber) => <Step key={stepNumber} step={step} stepNumber={stepNumber + 1}/>);
-};
-
-const Step = ({ step, stepNumber }) => {
-	return (
-		<div key={stepNumber} className="step">
-			<div className="number">
-				<div>{stepNumber}</div>
-			</div>
-			<div className="instruction">{step}</div>
-		</div>
-	);
-};
-
-const Notes = ({ icon, title, notes }) => {
-	if (!notes) {
-		return null;
-	}
-
-	const notesSplit = notes.split('\n');
-
-	return (
-		<div className="extraSection">
-			<h4>{icon}{title}</h4>
-			<ul>
-				{notesSplit.map((note, index) => {
-					if( note ) {
-						return <li key={index}>{note}</li>;
-					} else {
-						return null;
-					}
-				})}
-			</ul>
-		</div>
-	);
-};
-
-const LinkedRecipes = ( {links} ) => {
-	if( links?.length === 0 ) {
-		return null;
-	} 
-
-	return (
-		<div className='linked-recipes-section extraSection'>
-			<h4><span className='section-icon'>&#128279;</span> Related Recipes</h4>
-
-			{links && links.map( (link) => {
-				return (
-					<div className='link-row' key={link.recipeID}>
-						<a href={`/recipe/${link.recipeID}`}>{link.name}</a>
-					</div>
-				)
-			})}
-		</div>
-	)
-}
-const History = ({ history }) => {
-	if( !history || history.length === 0 ) {
-		return null;
-	}
-
-	return (
-		<div className="extraSection history">
-			<h4><span className='section-icon'>&#x1F552;</span> History</h4>
-			<ul>
-				{history &&
-					history.map((historyItem, index) => {
-						const classes = [];
-						if (historyItem.IsMade) {
-							classes.push('made');
-						}
-						
-						let date;
-						if( historyItem.hasNoDate) {
-							date = `Week of ${historyItem.date}`;
-						} else {
-							date = historyItem.date;
-						}
-
-						if( !date ) {
-							return null;
-						} else {
-							return (
-								<li className={classes.join(' ')} key={index}>
-									{date}
-								</li>
-							);
-						}
-					})}
-			</ul>
-		</div>
-	);
-};
 
 const useConfirmDeleteModal = (recipeID) => {
 	const authContext = useAuth();

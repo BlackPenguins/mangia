@@ -1,0 +1,116 @@
+
+.header__top {
+	background: #f5f5f5;
+
+    &.test-server {
+        background: #fcff3f;
+
+        .header__top__left,
+        .login-name {
+            color: black;
+        }
+    }
+
+    .header__top__left,
+    .humberger__menu__logo {
+        font-weight: bold;
+        color: #7fad39;
+        font-size: 1.8em;
+    }
+
+    .header__top__left ul li {
+        font-size: 14px;
+        color: #1c1c1c;
+        display: inline-block;
+        margin-right: 45px;
+        position: relative;
+
+        &:after {
+            position: absolute;
+            right: -25px;
+            top: 1px;
+            height: 20px;
+            width: 1px;
+            background: #000000;
+            opacity: 0.1;
+            content: '';
+        }
+
+        &:last-child {
+            margin-right: 0;
+
+            &:after {
+                display: none;
+            }
+        }
+
+        i {
+            color: #252525;
+            margin-right: 5px;
+        }
+    }
+
+
+    .header__top__right {
+        float: right;
+        padding: 10px 0 13px;
+    }
+}
+
+.humberger__menu__wrapper {
+	display: none;
+}
+
+.header__top__right__auth {
+    display: inline-block;
+
+    a {
+        font-size: 14px;
+        color: #1c1c1c;
+
+        i {
+            margin-right: 6px;
+        }
+    }
+}
+
+.header__menu {
+	padding: 24px 0;
+	text-align: center;
+
+    ul li {
+        list-style: none;
+        display: inline-block;
+        margin-right: 50px;
+        position: relative;
+
+
+        &:hover > div.nav-link {
+            color: #7fad39;
+        }
+
+        &:last-child {
+            margin-right: 0;
+        }
+
+        div.nav-link {
+            font-size: 14px;
+            color: #252525;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+            -webkit-transition: all, 0.3s;
+            -moz-transition: all, 0.3s;
+            -ms-transition: all, 0.3s;
+            -o-transition: all, 0.3s;
+            transition: all, 0.3s;
+            padding: 5px 0;
+            display: block;
+            cursor: pointer;
+        }
+
+        div.nav-link.active {
+            color: #7fad39;
+        }
+    }
+}

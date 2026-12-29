@@ -21,12 +21,14 @@ import AuditTab from 'pages/configuration/AuditTab';
 import Receipts from 'pages/pricing/Receipts';
 import ReceiptDetails from 'pages/pricing/ReceiptDetails';
 import AboutPage from 'pages/AboutPage';
+import MobileNavigation from './components/Common/MobileNavigation';
 
 function App() {
 	return (
-		<div>
+		<>
+		<div className='total-app'>
 			<ToastProvider>
-				<Header />
+				<Header/>
 				<div className="app">
 					<Routes>
 						<Route path="/" element={<Navigate to="home" />} />
@@ -56,6 +58,8 @@ function App() {
 				<Footer />
 			</ToastProvider>
 		</div>
+		<MobileNavigation />
+		</>
 	);
 }
 

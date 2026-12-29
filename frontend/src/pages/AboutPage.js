@@ -1,17 +1,23 @@
 
 import './AboutPage.scss';
+import '../components/Common/Common.scss';
 
-export const LATEST_VERSION = "7";
-export const LATEST_VERSION_DATE = "Jun 28, 2026";
+export const LATEST_VERSION = "8";
+export const LATEST_VERSION_DATE = "Dec 29, 2026";
 
 const AboutPage = () => {
 	return (
 		<section className="hero">
+			<div className="section-title">
+				<h2>Change Log</h2>
+			</div>
 			<div className="container">
-				<div className="section-title">
-					<h2>Change Log</h2>
-				</div>
+				
 				<div className='change-log'>
+					<h3>Version 8 (12/29/2026)</h3>
+					<ul>
+						<li>UI redesign with ChatGPT. Showed it my old UI and asked for a "modern upgrade" and CSS. This is a personal project and I'm not spending money on a graphic designer, otherwise I'm against AI in programming.</li>
+					</ul>
 					<h3>Version 7 (06/28/2026)</h3>
 					<ul>
 						<li>Add support for decimals in the unit (oz.) and in the quantity (14.5)</li>

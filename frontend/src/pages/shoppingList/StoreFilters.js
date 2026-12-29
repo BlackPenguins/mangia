@@ -1,3 +1,5 @@
+import { Store } from '@mui/icons-material';
+import { ChevronRight } from 'react-feather';
 import { Button } from 'reactstrap';
 
 const StoreFilters = ({ stores, selectedStore, setSelectedStore, setCheckedForStore }) => {
@@ -7,30 +9,59 @@ const StoreFilters = ({ stores, selectedStore, setSelectedStore, setCheckedForSt
 	}
 	
 	return (
-		<div className="hero__categories">
-			<div className="hero__categories__all">
-				<span>Stores</span>
+		<>
+			<div className="stores-header">
+				<div className="stores-title">
+					<Store />
+					<span>Stores</span>
+				</div>
 			</div>
-			<ul>
-				<li>
-					<Button className={selectedStore === null ? 'active' : 'non-active'} color="link" onClick={() => handleLink(null)}>
-						All
-					</Button>
-				</li>
+
+
+			<div className="store-list">
+
+				
+				<StoreRow key="All" name="All" handleLink={handleLink} selectedStore={selectedStore} store={null}/>
+
 
 				{stores &&
 					stores.map((store) => {
 						return (
-							<li key={store.storeID}>
-								<Button className={selectedStore?.storeID === store.storeID ? 'active' : 'non-active'} color="link" onClick={() => handleLink(store)}>
-									{store.storeName}
-								</Button>
-							</li>
+							<StoreRow key={store.storeID} name={store.storeName} handleLink={handleLink} selectedStore={selectedStore} store={store}/>
 						);
 					})}
-			</ul>
-		</div>
+			</div>
+		</>
 	);
 };
+
+const StoreRow = ({name, description, handleLink, selectedStore, store}) => {
+	
+	const isSelected = selectedStore?.storeID == store?.storeID;
+	const classes = ['store-row'];
+	
+	if( isSelected ) {
+		classes.push('selected');
+	}
+
+	return (
+		<button className={classes.join(' ')} onClick={() => handleLink(store)}>
+			{isSelected && (
+				<span className="store-radio selected-radio">✓</span>
+			) || (
+				<span className="store-radio" />
+			)}
+
+			<span className={`store-logo`}>
+			</span>
+
+			<span className="store-name">
+				{name}
+			</span>
+
+			<ChevronRight className="store-arrow" />
+		</button>
+	)
+}
 
 export default StoreFilters;

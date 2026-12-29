@@ -140,10 +140,12 @@ const ReceiptDetails = () => {
 
 	return (
 		<section className="hero receipts">
+			<div className="section-title">
+				<h2>Pricing</h2>
+			</div>
+
 			<div className="container">
-				<div className="section-title">
-					<h2>Pricing</h2>
-				</div>
+				
 				Receipt #{receiptID}
 
 				<div className={`form-floating`}>

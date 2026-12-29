@@ -1,31 +1,75 @@
-.menu-nav-container {
-	margin-bottom: 35px;
+.weekly-menu-controls {
+	margin-bottom: 25px;
 	text-align: center;
+	background-color: #ffffff;
+    background: #fff;
+   	border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+	padding: 15px;
 
-	.menu-buttons {
-		display: flex;
-		justify-content: space-evenly;
-		margin-bottom: 25px;
+	.top-buttons {
+		display: grid;
+    	grid-template-columns: repeat(3, 1fr);
+    	gap: 16px;
+
+		& > div {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.menu-btn {
+			height: 50px;
+			border: 0;
+			border-radius: 8px;
+
+			display: flex;
+			align-items: center;
+			justify-content: center;
+
+			color: white;
+			font-weight: 600;
+			font-size: 16px;
+		}
 	}
 
-	.menu-nav {
-		.week-button {
-			margin: 0px 20px;
+	.week-navigation {
+		display: grid;
+		grid-template-columns: 1fr 2fr 1fr;
+		gap: 16px;
+		align-items: center;
+
+		margin-top: 16px;
+
+		
+		.week-btn {
+			height: 50px;
+			border: 0;
+			border-radius: 8px;
+			background: #d8d8d8;
+			color: #474747;
+
+			font-size: 28px;
+			font-weight: 600;
+
+			display: flex;
+			align-items: center;
+			justify-content: center;
 		}
 
-		.week-number {
-			font-size: 2em;
-		}
+		.week-label {
+			height: 64px;
 
-		@media only screen and (max-width: 767px) {
-			.week-number {
-				font-size: 1.4em;
-			}
+			display: flex;
+			align-items: center;
+			justify-content: center;
 
-			.week-button {
-				padding: 5px 30px;
-			}
+			font-size: 22px;
+			color: #333;
+			font-weight: 500;
 		}
+		
 	}
 
 	@media only screen and (max-width: 767px) {

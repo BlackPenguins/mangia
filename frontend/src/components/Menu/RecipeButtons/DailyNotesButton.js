@@ -66,7 +66,7 @@ const DailyNotesButton = ({ fetchMenu, menu, page }) => {
 	return (
 		<>
 			{modal}
-			<span className="note-settings">
+			<span className="notes-button">
 				<FileText onClick={openModal} />
 			</span>
 		</>

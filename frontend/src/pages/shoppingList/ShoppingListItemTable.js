@@ -4,8 +4,8 @@ import ShoppingListTableRow from './ShoppingListItemTableRow';
 import { isIngredientChecked } from './ShoppingList';
 
 // TODO: Combine this will the HEADERS in ShoppingList
-const NAME_WIDTH = 6;
-const RECIPE_COUNT_WIDTH = 6;
+const NAME_WIDTH = 10;
+const RECIPE_COUNT_WIDTH = 2;
 
 const MOBILE_NAME_WIDTH = 9;
 const MOBILE_RECIPE_COUNT_WIDTH = 3;
@@ -54,13 +54,13 @@ const ShoppingListTable = ({
 							classes.push('unknown-department');
 						}
 						return (
-							<div key={index} className="container">
+							<div key={index} className="container shopping-list-section">
 								<div className={classes.join(' ')}>
-									<Row className="heading" style={storeColors}>
-										<Col className="col" lg={NAME_WIDTH} sm={MOBILE_NAME_WIDTH} xs={MOBILE_NAME_WIDTH}>
+									<Row className="shopping-list-header" style={storeColors}>
+										<Col className="col" lg={NAME_WIDTH} md={NAME_WIDTH} sm={MOBILE_NAME_WIDTH} xs={MOBILE_NAME_WIDTH}>
 											{group.department}
 										</Col>
-										<Col className="col" lg={RECIPE_COUNT_WIDTH} sm={MOBILE_RECIPE_COUNT_WIDTH} xs={MOBILE_RECIPE_COUNT_WIDTH}>
+										<Col className="col" lg={RECIPE_COUNT_WIDTH} md={RECIPE_COUNT_WIDTH} sm={MOBILE_RECIPE_COUNT_WIDTH} xs={MOBILE_RECIPE_COUNT_WIDTH}>
 											Count
 										</Col>
 									</Row>

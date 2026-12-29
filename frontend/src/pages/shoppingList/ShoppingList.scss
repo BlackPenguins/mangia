@@ -15,7 +15,6 @@
 }
 
 .shopping-list {
-	margin-bottom: 80px;
 	width: 100%;
 
 	&.unknown-department {
@@ -45,6 +44,10 @@
 		border-right: 1px solid #ebebeb;
 		border-left: 1px solid #ebebeb;
 
+		border: {
+			bottom: #e7e7e7 dashed 2px;
+		}
+
 		&:last-child {
 			border-bottom: 1px solid #ebebeb;
 		}
@@ -61,8 +64,11 @@
 
 		&.out-of-stock {
 			.name-col {
-				font-weight: bold;
-				color: #b1b1b1;
+				strong, span {
+					font-weight: bold;
+					opacity: 0.30;
+					color: #8a0000;
+				}
 			}
 		}
 
@@ -83,7 +89,7 @@
 				flex-direction: column;
 				justify-content: center;
 				align-items: center;
-				padding: 15px 0px 15px 10px;
+				// padding: 15px 0px 15px 10px;
 				input {
 					margin: 0;
 					font-size: 1.5em;
@@ -105,13 +111,13 @@
 				align-items: flex-start;
 
 
-				@media only screen and (min-width: 992px) {
+				@media only screen and (min-width: 991px) {
 					div {
 						width: 100%;
 					}
 				}
 
-				@media only screen and (max-width: 992px) {
+				@media only screen and (max-width: 991px) {
 					.recipeNames {
 						display: none;
 					}
@@ -188,4 +194,561 @@
 		left: 0.75em;
 	};
 	font-size: 0.9em;
+}
+
+
+.shopping-page {
+	min-height: 100vh;
+	background: #f7faf8;
+	color: #102b4e;
+	padding-bottom: 40px;
+}
+
+.shopping-content {
+	width: 100%;
+	margin: 0 auto;
+	padding: 20px 16px 60px;
+}
+
+.build-shopping-button {
+	width: 100%;
+	height: 74px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+
+	margin-top: 25px;
+	margin-bottom: 20px;
+
+	border: 0;
+	border-radius: 10px;
+
+	background: #7fad39;
+	color: white;
+
+	font-size: 19px;
+	font-weight: 750;
+
+	box-shadow:
+		0 3px 8px rgba(65, 140, 35, .22);
+
+	cursor: pointer;
+}
+
+.build-shopping-button:hover {
+	background: #bddf8b;
+}
+
+.build-shopping-button svg {
+	width: 30px;
+	height: 30px;
+	stroke-width: 2.5;
+}
+
+
+/* =========================================
+   STORES CARD
+   ========================================= */
+
+.stores-card {
+    overflow: hidden;
+
+    background: white;
+
+    border: 1px solid #e1e8ed;
+    border-radius: 11px;
+
+	margin-bottom: 50px;
+
+    box-shadow:
+        0 2px 7px rgba(20, 50, 80, .08);
+}
+
+
+/* Green header */
+
+.stores-header {
+    height: 56px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 16px;
+
+    background: #7fad39;
+    color: white;
+}
+
+.stores-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.stores-title svg {
+    width: 25px;
+    height: 25px;
+}
+
+
+/* Store filter */
+
+.store-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 7px 11px;
+
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 20px;
+
+    background: rgba(255,255,255,.12);
+    color: white;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.store-filter svg {
+    width: 18px;
+}
+
+
+/* =========================================
+   STORE LIST
+   ========================================= */
+
+.store-list {
+    padding: 10px;
+}
+
+.store-row {
+    width: 100%;
+    min-height: 58px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 6px 8px;
+
+    background: white;
+
+    border: 0;
+    border-bottom: 1px solid #edf1f3;
+
+    color: #102b4e;
+
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.store-row:last-child {
+    border-bottom: 0;
+}
+
+
+/* Selected All */
+
+.store-row.selected {
+    margin-bottom: 4px;
+
+    background: #eef9eb;
+
+    border-radius: 9px;
+
+    border-bottom: 0;
+}
+
+.store-radio {
+    width: 25px;
+    height: 25px;
+
+    flex: 0 0 25px;
+
+    border: 2px solid #ccd9e3;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.selected-radio {
+    border-color: #55ad2c;
+    background: #55ad2c;
+}
+
+
+/* Store logos */
+
+.store-logo {
+    width: 42px;
+    height: 42px;
+
+    flex: 0 0 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: white;
+
+    text-align: center;
+
+    font-size: 7px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.store-logo.pricerite {
+    background: #1672a9;
+    font-size: 7px;
+}
+
+.store-logo.aldi {
+    background: #1262a3;
+    font-size: 11px;
+}
+
+.store-logo.wegmans {
+    background: #704b2b;
+    font-size: 7px;
+}
+
+.store-logo.walmart {
+    background: #0878df;
+    font-size: 22px;
+}
+
+.store-logo.costco {
+    background: #e32437;
+    font-size: 7px;
+}
+
+.store-logo.trader-joes {
+    background: #d92335;
+    font-size: 6px;
+}
+
+.store-logo.public-market {
+    background: #46a34b;
+    font-size: 6px;
+}
+
+.store-name {
+    flex: 1;
+
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.store-name-area {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.store-name-area strong {
+    font-size: 17px;
+}
+
+.store-name-area span {
+    color: #41688e;
+    font-size: 12px;
+}
+
+.store-arrow {
+    width: 21px;
+    height: 21px;
+
+    flex-shrink: 0;
+}
+
+
+
+
+/* =========================================
+   OPTIONS
+   ========================================= */
+
+.shopping-options {
+    margin-top: 20px;
+
+    background: white;
+
+    border: 1px solid #e1e8ed;
+    border-radius: 11px;
+
+    box-shadow:
+        0 2px 7px rgba(20, 50, 80, .07);
+
+    overflow: hidden;
+}
+
+.shopping-option {
+    min-height: 67px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 8px 16px;
+
+    border-bottom: 1px solid #edf1f3;
+
+    cursor: pointer;
+}
+
+.shopping-option:last-child {
+    border-bottom: 0;
+}
+
+
+/* Hide actual checkbox */
+
+.shopping-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* Fake switch */
+
+.fake-switch {
+    width: 34px;
+    height: 19px;
+
+    flex: 0 0 34px;
+
+    position: relative;
+
+    border-radius: 20px;
+
+    background: #d2dde7;
+}
+
+.fake-switch span {
+    position: absolute;
+
+    width: 17px;
+    height: 17px;
+
+    top: 1px;
+    left: 1px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow: 0 1px 3px rgba(0,0,0,.18);
+}
+
+.shopping-option input:checked + .fake-switch {
+    background: #55ad2c;
+}
+
+.shopping-option input:checked + .fake-switch span {
+    left: 16px;
+}
+
+.shopping-option > svg {
+    width: 22px;
+    height: 22px;
+
+    color: #244c75;
+}
+
+.shopping-option div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.shopping-option strong {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.shopping-option div span {
+    color: #55779a;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   NON-MENU ITEMS
+   ========================================= */
+
+.shopping-list-section {
+    overflow: hidden;
+
+    background: white;
+
+    border: 1px solid #dce8ec;
+    border-radius: 10px;
+	margin: {
+		bottom: 80px;
+	}
+}
+
+.wish-list {
+	.shopping-list-header, .build-shopping-button {
+		background-color: #ae4646;
+	}
+
+	.shopping-list {
+		.list-row {
+			.name-col {
+				padding: 20px 0px 20px 20px;
+			}
+		}
+	}
+}
+
+.non-menu {
+	.shopping-list-header, .build-shopping-button {
+		background-color: #46a8ae;
+	}
+
+	.shopping-list {
+		.list-row {
+			.name-col {
+				padding: 20px 0px 20px 20px;
+			}
+		}
+	}
+}
+
+
+/* Header */
+
+.shopping-list-header {
+    height: 56px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 16px;
+
+    background: #82ae46;
+    color: white;
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.shopping-list-header > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.shopping-list-header svg {
+    width: 24px;
+    height: 24px;
+}
+
+
+/* Items */
+
+.shopping-list-list {
+    padding: 0 12px;
+}
+
+.shopping-list-item {
+    min-height: 68px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    border-bottom: 1px solid #edf1f3;
+}
+
+.shopping-list-item:last-child {
+    border-bottom: 0;
+}
+
+
+/* Checkbox */
+
+.item-checkbox {
+    width: 27px;
+    height: 27px;
+
+    flex: 0 0 27px;
+
+    border: 2px solid #c8d7e3;
+    border-radius: 6px;
+}
+
+
+/* Item text */
+
+.shopping-list-item-info {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.shopping-list-item-info strong {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.shopping-list-item-info span {
+    color: #55779a;
+    font-size: 12px;
+}
+
+
+/* Item actions */
+
+.item-action {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+    background: transparent;
+
+    color: #1681ed;
+
+    cursor: pointer;
+}
+
+.item-action svg {
+    width: 20px;
+    height: 20px;
 }

@@ -31,8 +31,9 @@ const MenuSection = () => {
 		const response = await fetch(`/api/menu/${page}`);
 		const data = await response.json();
 		const menu = data.days;
-		console.log('Retrieved Menu from Server', menu);
-		setWeekOfYear(data.weekOfYear);
+		const weekLabel = data?.days?.[0].date;
+		setWeekOfYear(weekLabel);
+		console.log('Retrieved Menu from Server', {weekLabel, data});
 		setMenus(menu);
 		setSuggestions(data?.suggestions);
 		const recipeIDs = menu.map((m) => m.recipe?.RecipeID);
@@ -88,27 +89,29 @@ const MenuSection = () => {
 
 const SuggestionRow = ({ suggestions }) => {
 	return (
-		<Row className="menu---suggestion-list">
+		<div className="menu---suggestion-list">
 			{suggestions &&
 				suggestions?.map((suggestion, i) => {
 					return (
-						<Col key={i} md={6}>
-							<SuggestionCard suggestion={suggestion} />
-						</Col>
+						<SuggestionCard suggestion={suggestion} />
 					);
 				})}
-		</Row>
+		</div>
 	);
 };
 
 const SuggestionCard = ({ suggestion }) => {
 	return (
 		<div className="suggestion-card">
-			<Lightbulb />
-			<span className="name">{suggestion.Name}</span>
-			<span className="suggestion-expires">
-				<DaysAgo label="Expires" lastMade={suggestion.ExpirationDate} recentDayThreshold={14} />
-			</span>
+			<div className='suggestion-card-icon'>
+				<Lightbulb />
+			</div>
+			<div className='suggestion-card-content'>
+				<span className="suggestion-card-name">{suggestion.Name}</span>
+				<span className="suggestion-card-status">
+					<DaysAgo label="Expires" lastMade={suggestion.ExpirationDate} recentDayThreshold={14} />
+				</span>
+			</div>
 		</div>
 	);
 };
@@ -212,20 +215,24 @@ const MenuCard = ({ menu, fetchMenu, page, currentRecipeIDs, tomorrowsMenu, avai
 		<Col md={6} lg={3} className="ftco-animate fadeInUp ftco-animated recipe-card menu-card">
 			<MenuContainer>
 				<div className={cardClasses.join(' ')}>
-					{authContext.isAdmin && <ChangeButton fetchMenu={fetchMenu} menu={menu} page={page} availableSwapDays={availableSwapDays} />}
+					<div className='day-date'>
+						{authContext.isAdmin && <ChangeButton fetchMenu={fetchMenu} menu={menu} page={page} availableSwapDays={availableSwapDays} />}
+						{menu.hasNoDate && (
+							<div>
+								<div className='day-name'>EXTRA ITEM</div>
+								<div className='date'>&nbsp;</div>
+							</div>
+						)}
+						{!menu.hasNoDate && (
+							<div>
+								<div className='day-name'>{menu.week}</div>
+								<div className='date'>{menu.date}</div>
+							</div>
+						)}
+
+					</div>
+
 					{authContext.isAdmin && <DailyNotesButton fetchMenu={fetchMenu} menu={menu} page={page} />}
-					{menu.hasNoDate && (
-						<>
-							<div>EXTRA ITEM</div>
-							<div>&nbsp;</div>
-						</>
-					)}
-					{!menu.hasNoDate && (
-						<>
-							<div>{menu.week}</div>
-							<div>{menu.date}</div>
-						</>
-					)}
 				</div>
 				<RecipeCard
 					key={menu.id}

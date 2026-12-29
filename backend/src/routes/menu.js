@@ -391,7 +391,7 @@ const leftoversMenuItem = async (req, res) => {
 
 const auditHandler = async (req, res) => {
 	const recipesFromDB = await selectAllRecipesByLastMadeOrder();
-	const recipes = addThumbnailsAndTags(recipesFromDB);
+	const recipes = await addThumbnailsAndTags(recipesFromDB);
 
 	const { sortedRecipes } = await getWeightedRecipes( recipes );
 
@@ -404,7 +404,7 @@ const getWeightedRecipes = async (recipes) => {
 	let totalWeight = 0;
 
 	// Don't include recipes that are not dinner, not active, or they have a dislike rating
-	const filteredRecipes = recipes.filter((r) => r.Category === 'Dinner' && r.IsActive && r?.Rating !== 1);
+	const filteredRecipes = recipes?.filter((r) => r.Category === 'Dinner' && r.IsActive && r?.Rating !== 1);
 
 	// Recipes are assumed to be LastMade order with the newly made recipes first, with the lower weights
 	for (let itemIndex = 0; itemIndex < filteredRecipes.length; itemIndex++) {

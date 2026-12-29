@@ -254,6 +254,10 @@ const RecipeEditPage = () => {
 	const categoryClass = !category ? "uncategorized" : "";
 
 	return (
+		<>
+		<div className={nameClasses.join(' ')}>
+				<h2>Edit Recipe</h2>
+			</div>
 		<div className="container recipe-edit-container">
 
 			{dirty && (
@@ -266,9 +270,7 @@ const RecipeEditPage = () => {
 
 			{modal}
 
-			<div className={nameClasses.join(' ')}>
-				<h2>Edit Recipe</h2>
-			</div>
+			
 
 			<section className="hero">
 				<div>
@@ -370,6 +372,7 @@ const RecipeEditPage = () => {
 				</div>
 			</section>
 		</div>
+		</>
 	);
 };
 

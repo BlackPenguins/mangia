@@ -7,7 +7,7 @@ import NewArrivalTag from './NewArrivalTag';
 import { useThumbnailBackgroundStyle } from './RecipeRow';
 import { TZDate } from '@date-fns/tz';
 import { useMemo, useState } from 'react';
-import { Tag } from 'react-feather';
+import { Heart, Tag } from 'react-feather';
 
 const RecipeCard = ({ recipe, isMade, isSkipped, skipReason, isLeftovers, bottomButtons, isMenu }) => {
 	let recipeName = '';
@@ -23,7 +23,6 @@ const RecipeCard = ({ recipe, isMade, isSkipped, skipReason, isLeftovers, bottom
 	let thumbnail = (
 		<>
 			<div style={thumbnailStyle} className="thumbnail-container">
-				{!hideInformation && <Rating size="30" rating={recipe?.Rating} />}
 			</div>
 		</>
 	);
@@ -40,27 +39,36 @@ const RecipeCard = ({ recipe, isMade, isSkipped, skipReason, isLeftovers, bottom
 		classes.push('menu');
 	}
 
-	const cardClasses = ["text", "py-3", "pb-4", "px-3", "text-center"];
+	const cardClasses = ["pb-4", "px-3", "card-bottom"];
 
 	if( hideInformation ) {
 		cardClasses.push("blank-menu");
 	}
+
+	const thumbnailClasses= ['img-prod'];
+
+	if( isMade || isLeftovers || isSkipped ) {
+		thumbnailClasses.push('made');
+	}
+
 	return (
 		<div className={classes.join(' ')}>
 			{!hideInformation && <NewArrivalTag recipe={recipe} />}
-			<CardStatus isSkipped={isSkipped} skipReason={skipReason} recipe={recipe} isMade={isMade} isLeftovers={isLeftovers} />
-			<span className="img-prod">
+			<span className={thumbnailClasses.join(' ')}>
+				<StatusPill isSkipped={isSkipped} skipReason={skipReason} recipe={recipe} isMade={isMade} isLeftovers={isLeftovers} />
+				{!hideInformation && <Rating size="30" rating={recipe?.Rating} />}
 				{thumbnail}
 			</span>
+
 			<div className={cardClasses.join(" ")}>
 				<h3 className={`category-label ${categoryClass}`}>
-					<span>{recipeName}</span>
+					<span className='recipe-name'>{recipeName}</span>
 				</h3>
 				<DaysAgo label="Last Made:" lastMade={recipe?.lastmade} recentDayThreshold={21} />
 				<div className="d-flex">
 					<div className="pricing">
 						<p className="price">
-							<span className="mr-2 price-dc">{recipe?.Description}</span>
+							{/* <span className="mr-2 price-dc">{recipe?.Description}</span> */}
 						</p>
 					</div>
 				</div>
@@ -142,8 +150,9 @@ export const DaysAgo = ({ label, lastMade, recentDayThreshold }) => {
 	);
 };
 
-const CardStatus = ({ isSkipped, skipReason, recipe, isMade, isLeftovers }) => {
-	const layerClasses = ['status-overlay'];
+
+const StatusPill = ({ isSkipped, skipReason, recipe, isMade, isLeftovers }) => {
+	const layerClasses = ['status-pill'];
 
 	if (isSkipped) {
 		layerClasses.push('skipped');

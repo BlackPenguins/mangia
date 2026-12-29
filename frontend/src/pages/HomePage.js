@@ -8,12 +8,12 @@ const HomePage = () => {
 	return (
 		<>
 			<section>
+				<div className="section-title">
+					<h2>Recipe Book</h2>
+				</div>
 				<div className="container">
 					<Row>
 						<Col lg={12}>
-							<div className="section-title">
-								<h2>Recipe Book</h2>
-							</div>
 							<div className="featured__controls">
 								<ul>
 									<li className={categoryFilter === null ? 'active' : ''} onClick={() => setCategoryFilter(null)}>

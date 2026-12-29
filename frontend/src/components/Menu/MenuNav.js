@@ -52,22 +52,28 @@ const MenuNav = ({ menus, weekOfYear, page, setPage, fetchMenu, showAuditInforma
 	}, [generateMenu, hasAtLeastOneMenu, openModal]);
 
 	return (
-		<div className="menu-nav-container">
+		<div className="weekly-menu-controls">
 			{modal}
 			{authContext.isAdmin && (
-				<div className="menu-buttons">
-					<Button onClick={() => setShowAuditInformation( (prevState) => !prevState)} className="mangia-btn info">
-						<BarChart2/> <span className='non-mobile'>Audit {showAuditInformation ? "Off" : "On"}</span>
-					</Button>
-					<Button onClick={generateButtonHandler} className="mangia-btn success">
-						<RefreshCw/> <span className='non-mobile'>Build Menu</span>
-					</Button>
+				<div className="top-buttons">
+					<div>
+						<Button onClick={() => setShowAuditInformation( (prevState) => !prevState)} className="menu-btn mangia-btn info">
+							<BarChart2/> 
+						</Button>
+						<span>Audit {showAuditInformation ? "Off" : "On"}</span>
+					</div>
+					<div>
+						<Button onClick={generateButtonHandler} className="menu-btn mangia-btn success">
+							<RefreshCw/>
+						</Button>
+						 <span>Build Menu</span>
+					</div>
 					<FridgeModal/>
 				</div>
 			)}
-			<div className="menu-nav">
-				<PageNumberButton mobileLabel="<" label="Prev Week" page={page - 1} setPage={setPage} />
-				<span className="week-number">WEEK {weekOfYear + 1}</span>
+			<div className="week-navigation">
+				<PageNumberButton mobileLabel="<" label="Previous Week" page={page - 1} setPage={setPage} />
+				<span className="week-label">{weekOfYear || "..."}</span>
 				<PageNumberButton mobileLabel=">" label="Next Week" page={page + 1} setPage={setPage} />
 			</div>
 		</div>
