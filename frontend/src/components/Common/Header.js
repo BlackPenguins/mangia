@@ -7,36 +7,23 @@ import { Col, Row } from 'reactstrap';
 
 import './Header.scss'
 
-const HamburgerNavigation__Legacy = () => {
+const DesktopHeader = () => {
 	const authContext = useAuth();
 	const navigate = useNavigate();
-
-	const [showSidebar, setShowSidebar] = useState(false);
 
 	const { modal: addModal, openModal: openAddModal } = useAddRecipeModal();
 	const { modal: importModal, openModal: openImportModal } = useImportRecipeModal(null);
 
-	const overlayClasses = ['humberger__menu__overlay'];
-	const sidebarClasses = ['humberger__menu__wrapper'];
-
-	if (showSidebar) {
-		sidebarClasses.push('show__humberger__menu__wrapper');
-		overlayClasses.push('active');
-	}
-
 	const navigateTo = (to) => {
 		navigate(to);
-		setShowSidebar(false);
 	};
 
 	const importRecipe = () => {
 		openImportModal();
-		setShowSidebar(false);
 	};
 
 	const addRecipe = () => {
 		openAddModal();
-		setShowSidebar(false);
 	};
 
 	const links = (
@@ -100,16 +87,6 @@ const HamburgerNavigation__Legacy = () => {
 		<>
 			{importModal}
 			{addModal}
-			<div className={overlayClasses.join(' ')} onClick={() => setShowSidebar(false)}></div>
-			<div className={sidebarClasses.join(' ')}>
-				<div className="humberger__menu__widget">
-					<div className="header__top__right__auth">
-						<LoginDisplay onLoginHandler={() =>  setShowSidebar(false)}/>
-					</div>
-				</div>
-				<nav className="humberger__menu__nav mobile-menu slicknav_nav">{links}</nav>
-				<div id="mobile-menu-wrap"></div>
-			</div>
 			<header className="header">
 				<div className={headerClasses.join(' ')}>
 					<div className="container">
@@ -135,4 +112,4 @@ const HamburgerNavigation__Legacy = () => {
 	);
 };
 
-export default HamburgerNavigation__Legacy;
+export default DesktopHeader;

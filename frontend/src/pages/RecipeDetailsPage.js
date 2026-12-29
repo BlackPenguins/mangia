@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 import './RecipeDetailsPage.scss';
 import '../components/Common/Common.scss';
-import { Button, Card, CardBody, CardHeader, Col, Row } from 'reactstrap';
+import { Button, Card, CardBody, CardHeader, Col, Container, Row } from 'reactstrap';
 import Rating from '../components/Settings/Rating';
 import { formatDistance } from 'date-fns';
 import { BookOpen, Edit, List, Tag, Thermometer, Trash2 } from 'react-feather';
@@ -55,14 +55,16 @@ const RecipeDetailsPage = () => {
             <section className="hero mangia-recipe-details">
                 <RecipeTitle recipe={recipe} />
                 <div className="recipe-details-container">
-                    <Row>
-                        <Col lg={4}>
-                            <HeaderImage recipe={recipe} />
-                        </Col>
-                        <Col lg={8}>
-                            <MetadataBar recipe={recipe} book={book} />
-                        </Col>
-                    </Row>
+                    <Container fluid>
+                        <Row className="mx-0">
+                            <Col lg={4}>
+                                <HeaderImage recipe={recipe} />
+                            </Col>
+                            <Col lg={8}>
+                                <MetadataBar recipe={recipe} book={book} />
+                            </Col>
+                        </Row>
+                    </Container>
 
 
                     <main className="recipe-content">
@@ -454,17 +456,19 @@ const MetadataBar = ( {recipe, book} )=> {
                 </div>
             </Col>
 
-            <Col xs="12" className="recipe-info-item">
-                <Tag />
-                <div>
-                    <strong>Tags</strong>
-                    <div className="recipe-tags">
-                        {recipeTags.map((tag) => {
-                            return <span key={tag.TagID}>{tag.Name}</span>
-                        })}
+            {recipeTags && recipeTags.length > 0 && (
+                <Col xs="12" className="recipe-info-item single-row">
+                    <Tag />
+                    <div>
+                        <strong>Tags</strong>
+                        <div className="recipe-tags">
+                            {recipeTags.map((tag) => {
+                                return <span key={tag.TagID}>{tag.Name}</span>
+                            })}
+                        </div>
                     </div>
-                </div>
-            </Col>
+                </Col>
+            )}
 
         </Row>
     )
