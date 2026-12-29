@@ -114,7 +114,7 @@ export const useThumbnailImage = (recipe, hideInformation) => {
 			const thumbnailFileName = recipe?.thumbnails.find( s => s.IsPrimary === 1)?.FileName;
 			if( thumbnailFileName ) {
 				// eslint-disable-next-line no-undef
-				return `http://${process.env.REACT_APP_HOST_NAME}:6200/thumbs/${thumbnailFileName}`;
+				return `${process.env.REACT_APP_HOST_NAME}/thumbs/${thumbnailFileName}`;
 			}
 		}
 

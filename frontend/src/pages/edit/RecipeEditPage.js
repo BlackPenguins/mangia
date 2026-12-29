@@ -591,7 +591,7 @@ const ThumbnailSection = ({ tokenFromStorage, fetchRecipe, thumbnails, setPrimar
 
 export const ThumbnailPreview = ({ tokenFromStorage, fetchRecipe, thumbnail, canEdit }) => {
 	// eslint-disable-next-line no-undef
-	const imageSource = `http://${process.env.REACT_APP_HOST_NAME}:6200/thumbs/${thumbnail.FileName}`;
+	const imageSource = `${process.env.REACT_APP_HOST_NAME}/thumbs/${thumbnail.FileName}`;
 
 	const removeHandler = async () => {
 		await fetch(`/api/recipes/image/${thumbnail.ThumbnailID}`, {
