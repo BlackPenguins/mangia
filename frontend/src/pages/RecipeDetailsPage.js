@@ -54,7 +54,7 @@ const RecipeDetailsPage = () => {
         return (
             <section className="hero mangia-recipe-details">
                 <RecipeTitle recipe={recipe} />
-                <div className="recipe-details-container">
+                <div>
                     <Container fluid>
                         <Row className="mx-0">
                             <Col lg={4}>

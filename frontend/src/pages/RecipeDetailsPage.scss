@@ -102,143 +102,9 @@
 	}
 }
 
-.section-icon {
-	margin: {
-		right: 10px;
-	}
-	font-size: 0.7em;
-}
-
 .uncategorized {
 	font-weight: bold;
 	color: rgb(168, 53, 53);
-}
-
-.recipe-details-container {
-	.topSection {
-		margin-top: 20px;
-		display: flex;
-
-		.thumbnail-container {
-			position: relative;
-		}
-
-		.quick-facts {
-
-			.description {
-				font-style: italic;
-				padding: 10px 0px;
-			}
-			
-			div {
-				margin: 10px 0px;
-			}
-
-			.label {
-				font-weight: bold;
-				padding-right: 10px;
-			}
-		}
-	}
-	
-	.mainSection {
-		margin-top: 20px;
-		display: flex;
-
-		
-		.ingredients {
-			margin: 15px 0px 30px 0px;
-
-			ul {
-				margin: 15px 25px;
-			}
-
-			li {
-				list-style: square;
-				padding: 5px 0px;
-
-				&.tagged {
-					color: rgb(21, 114, 21);
-					font-weight: 600;
-				}
-
-				.missing-units {
-					margin: {
-						left: 15px;
-					}
-					font-size: 0.8em;
-				}
-			}
-
-			h4 {
-				font-weight: bold;
-			}
-		}
-
-		
-		.steps {
-			margin: 15px 0px 90px 0px;
-
-			.step {
-				align-items: flex-start;
-				flex-direction: row;
-				padding-top: 16px;
-			
-				display: flex;
-				-webkit-box-align: center;
-				flex: 2 1 0%;
-				gap: 32px;
-				margin-bottom: 20px;
-
-				.number {
-					display: flex;
-
-					div {
-						width: 30px;
-						height: 30px;
-						display: flex;
-						-webkit-box-align: center;
-						align-items: center;
-						-webkit-box-pack: center;
-						justify-content: center;
-						background-color: #7fad39;
-						color: #fff;
-						border-radius: 50%;
-						text-align: center;
-						font-weight: 800;
-						font-family: 'Cairo', sans-serif;
-					}
-				}
-			}
-
-			h4 {
-				font-weight: bold;
-			}
-		}
-	}
-
-	.extraSection {
-		margin: 15px 0px 30px 0px;
-		
-		ul {
-			margin: 15px 25px;
-		}
-
-		li {
-			padding: 5px 0px;
-		}
-
-		h4 {
-			font-weight: bold;
-		}
-
-		&.history {
-			.made {
-				color: #7346ae;
-				font-weight: bold;
-			}
-		}
-	}
 }
 
 
@@ -290,16 +156,6 @@
     height: 20px;
 }
 
-.container-fluid {
-    padding-left: 0;
-    padding-right: 0;
-}
-
-.row.mx-0 {
-    margin-left: 0;
-    margin-right: 0;
-}
-
 
 /* =========================================
    METADATA
@@ -310,63 +166,6 @@
     padding: 28px 16px;
     box-shadow: 0 2px 5px rgba(0,0,0,.04);
 }
-
-.metadata-item {
-    min-width: 0;
-    padding: 0 14px;
-    border-bottom: 1px solid #e5efeb;
-}
-
-.metadata-item:nth-child(odd) {
-    border-right: 1px solid #e5efeb;
-}
-
-.metadata-item {
-	// border-bottom: 1px solid #e3eee9;
-}
-
-.metadata-item:nth-last-child(-n + 2) {
-	border-bottom: 1px solid #e3eee9;
-}
-
-.metadata-heading {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.metadata-heading strong {
-    font-size: 16px;
-    font-weight: 700;
-}
-
-.metadata-icon {
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 9px;
-    background: #138a42;
-    color: white;
-}
-
-.metadata-icon svg {
-    width: 23px;
-    height: 23px;
-}
-
-.metadata-value {
-    display: block;
-    padding-left: 48px;
-    color: #466782;
-    font-size: 15px;
-    line-height: 1.5;
-}
-
 
 .recipe-info-card {
     border: 1px solid #cfe5dc;
@@ -426,7 +225,6 @@
         border-right: none;
     }
 }
-
 
 .recipe-tags {
     display: flex !important;
@@ -498,26 +296,6 @@
     font-weight: 750;
     color: #173c40;
 }
-
-.section-icon {
-    width: 30px;
-    height: 30px;
-    flex-shrink: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #138a42;
-    color: white;
-    border-radius: 4px;
-}
-
-.section-icon svg {
-    width: 18px;
-    height: 18px;
-}
-
 
 /* Steps count */
 
@@ -613,13 +391,6 @@
     color: #173451;
     font-size: 17px;
 }
-
-.ingredient-checked .ingredient-quantity,
-.ingredient-checked .ingredient-name {
-    opacity: .45;
-    text-decoration: line-through;
-}
-
 
 /* =========================================
    STEPS

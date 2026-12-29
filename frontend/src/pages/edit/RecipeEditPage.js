@@ -282,7 +282,7 @@ const RecipeEditPage = () => {
 										<option className="none" value="None">None</option>
 										<option className="dinner" value="Dinner">Dinner</option>
 										<option className="sidedish" value="Sidedish">Sidedish</option>
-										<option className="partytreats" value="Party Treats">Party Treats</option>
+										<option className="partyTreats" value="Party Treats">Party Treats</option>
 										<option className="dessert" value="Dessert">Dessert</option>
 										<option className="drinks" value="Drinks">Drinks</option>
 									</EditDropdown>

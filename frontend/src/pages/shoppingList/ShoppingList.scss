@@ -1,18 +1,3 @@
-.shopping-list-button {
-	text-align: center;
-	margin: {
-		bottom: 15px;
-	}
-}
-
-.hide-checked-items {
-	display: block;
-	margin: 25px;
-
-	.form-switch {
-		margin-top: 15px;
-	}
-}
 
 .shopping-list {
 	width: 100%;
@@ -21,21 +6,6 @@
 
 		.heading {
 			background-color: #650909;
-		}
-	}
-
-	.heading {
-		background: #82ae46;
-		padding: 15px 20px;
-		color: #fff;
-		font-weight: bold;
-		border-top: 1px solid #ebebeb;
-		border-left: 1px solid #ebebeb;
-		border-right: 1px solid #ebebeb;
-		
-		.col {
-			display: flex;
-			align-items: center;
 		}
 	}
 
@@ -116,20 +86,6 @@
 						width: 100%;
 					}
 				}
-
-				@media only screen and (max-width: 991px) {
-					.recipeNames {
-						display: none;
-					}
-				}
-			}
-
-			.recipeNames {
-				margin: {
-					left: 15px;
-				}
-				font-size: 0.8em;
-				font-style: italic;
 			}
 		}
 
@@ -143,12 +99,6 @@
 
 		.col-border {
 			border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
-
-			@media only screen and (min-width: 992px) {
-				.recipeNames {
-					display: none;
-				}
-			}
 		}
 
 
@@ -160,30 +110,6 @@
 	}
 }
 
-.shopping-list-extra-section {
-
-	.add-item-button {
-		width: 100%;
-		height: 100%;
-	}
-
-	&.wish-list {
-		.heading,
-		.add-item-button {
-			background-color: #ae4646;
-		}
-	}
-
-	&.non-menu{
-		.heading,
-		.add-item-button {
-			background-color: #46a8ae;
-		}
-	}
-
-}
-
-
 .missing-units {
 	margin: 0px auto;
 	background-color: #ffbcbc;
@@ -194,14 +120,6 @@
 		left: 0.75em;
 	};
 	font-size: 0.9em;
-}
-
-
-.shopping-page {
-	min-height: 100vh;
-	background: #f7faf8;
-	color: #102b4e;
-	padding-bottom: 40px;
 }
 
 .shopping-content {
@@ -294,32 +212,6 @@
 .stores-title svg {
     width: 25px;
     height: 25px;
-}
-
-
-/* Store filter */
-
-.store-filter {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    padding: 7px 11px;
-
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 20px;
-
-    background: rgba(255,255,255,.12);
-    color: white;
-
-    font-size: 15px;
-    font-weight: 600;
-
-    cursor: pointer;
-}
-
-.store-filter svg {
-    width: 18px;
 }
 
 
@@ -458,23 +350,6 @@
 
     font-size: 16px;
     font-weight: 500;
-}
-
-.store-name-area {
-    flex: 1;
-
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-
-.store-name-area strong {
-    font-size: 17px;
-}
-
-.store-name-area span {
-    color: #41688e;
-    font-size: 12px;
 }
 
 .store-arrow {
@@ -670,28 +545,6 @@
 .shopping-list-header svg {
     width: 24px;
     height: 24px;
-}
-
-
-/* Items */
-
-.shopping-list-list {
-    padding: 0 12px;
-}
-
-.shopping-list-item {
-    min-height: 68px;
-
-    display: flex;
-    align-items: center;
-
-    gap: 14px;
-
-    border-bottom: 1px solid #edf1f3;
-}
-
-.shopping-list-item:last-child {
-    border-bottom: 0;
 }
 
 

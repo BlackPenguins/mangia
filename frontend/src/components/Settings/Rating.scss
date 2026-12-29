@@ -6,18 +6,10 @@
 		svg:hover {
 			filter: brightness(75%);
 		}
-
-		.star:hover {
-			filter: brightness(150%);
-		}
 	}
 
 	svg {
 		cursor: pointer;
-	}
-
-	.star.small {
-		width: 25px;
 	}
 }
 

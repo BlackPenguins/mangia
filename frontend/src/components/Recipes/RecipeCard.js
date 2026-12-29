@@ -183,8 +183,7 @@ const StatusPill = ({ isSkipped, skipReason, recipe, isMade, isLeftovers }) => {
 	return (
 		<>
 			<div className={layerClasses.join(' ')}>
-				<div className="status-overlay-background" />
-				<span className="status-overlay-label">{statusText}</span>
+				<span>{statusText}</span>
 			</div>
 		</>
 	);
