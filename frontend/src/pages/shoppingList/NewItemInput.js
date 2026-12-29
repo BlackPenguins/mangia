@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { PlusCircle } from 'react-feather';
-import { Button, Col, Input, Row } from 'reactstrap';
+import { Col, Input, Row } from 'reactstrap';
 
 export const NewItemInput = ({ tokenFromStorage, fetchShoppingListExtras, isWishlist }) => {
 	const [value, setValue] = useState('');

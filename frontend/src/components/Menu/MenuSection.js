@@ -91,9 +91,9 @@ const SuggestionRow = ({ suggestions }) => {
 	return (
 		<div className="menu---suggestion-list">
 			{suggestions &&
-				suggestions?.map((suggestion, i) => {
+				suggestions?.map((suggestion) => {
 					return (
-						<SuggestionCard suggestion={suggestion} />
+						<SuggestionCard key={suggestion.SuggestionID} suggestion={suggestion} />
 					);
 				})}
 		</div>

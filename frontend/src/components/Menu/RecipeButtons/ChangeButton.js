@@ -1,4 +1,4 @@
-import { Calendar, Settings, Trash } from 'react-feather';
+import { Calendar, Trash } from 'react-feather';
 import { Button, Col, Row } from 'reactstrap';
 import FilteredRecipes from 'components/Recipes/FilteredRecipes';
 import RecipeRow from 'components//Recipes/RecipeRow';

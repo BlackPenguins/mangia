@@ -11,7 +11,6 @@ const useAddRecipeModal = () => {
 	const [recipeName, setRecipeName] = useState('');
 
 	const addRecipeHandler = async (closeModal) => {
-		console.log('Adding new recipe', recipeName);
 		const response = await fetch('/api/recipes', {
 			method: 'PUT',
 			body: JSON.stringify({ name: recipeName }),

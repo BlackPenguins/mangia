@@ -36,7 +36,6 @@ const RecipeEditPage = () => {
 	const fetchRecipes = useCallback(async () => {
 		const response = await fetch('/api/recipes');
 		const data = await response.json();
-		console.log('Retrieved Recipes from Server', data);
 		setAllRecipes(data.map((r) => r.Name));
 		setFilteredRecipes([]);
 	}, []);
@@ -83,7 +82,6 @@ const RecipeEditPage = () => {
 			const response = await fetch(`/api/recipes/${recipeID}`);
 			const data = await response.json();
 			const recipe = data;
-			console.log('Retrieved Recipe from Server', recipe);
 			setName(recipe.Name);
 			setDescription(recipe.Description);
 			setBookID(recipe.BookID === null ? 0 : recipe.BookID);
@@ -106,8 +104,6 @@ const RecipeEditPage = () => {
 			const ingredientsBulk = recipe.ingredients.map((ingredient) => ingredient.name).join('\n');
 			setIngredients(recipe.ingredients);
 			setIngredientsBulk(ingredientsBulk);
-
-			console.log("Recipe to Edit", recipe);
 		}
 	}, [recipeID]);
 
@@ -161,8 +157,6 @@ const RecipeEditPage = () => {
 			}
 		}
 
-		console.log('Updating recipe', cleanedData);
-
 		const response = await fetch(`/api/recipes/${recipeID}`, {
 			method: 'PATCH',
 			body: JSON.stringify(cleanedData),
@@ -193,7 +187,6 @@ const RecipeEditPage = () => {
 				},
 			})
 				.then((data) => {
-					console.log('DATA', data);
 					if( data.status === 200) {
 						showToast('Recipe Edited', `Thumbnail has been uploaded.`);
 					} else {

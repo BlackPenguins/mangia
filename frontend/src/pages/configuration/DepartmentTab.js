@@ -66,7 +66,7 @@ export const ColorInput = ({patchURL, id, color, colorColumnName, label}) => {
 				onChange={(e) => {
 					updateColor(e.target.value);
 				}}
-				onBlur={(e) => {
+				onBlur={() => {
 					changeColor();
 				}}
 				value={newColor}

@@ -1,7 +1,6 @@
 import dotenv from 'dotenv';
 import express from 'express';
 import cors from 'cors';
-import { format } from 'date-fns/format';
 
 import booksRoutes from  '#root/routes/books.js';
 import recipesRoutes from  '#root/routes/recipes.js';
@@ -16,7 +15,6 @@ import storeRoutes from  '#root/routes/store.js';
 import migrationRoutes from  '#root/routes/migration.js';
 import suggestionRoutes from  '#root/routes/suggestions.js';
 import fridgeRoutes from  '#root/routes/fridge.js';
-import pricingRoutes from  '#root/routes/pricing.js';
 import receiptRoutes from  '#root/routes/receipts.js';
 import ingredientAvailabilityRoutes from  '#root/routes/ingredientAvailability.js';
 
@@ -71,7 +69,6 @@ app.use(storeRoutes);
 app.use(migrationRoutes);
 app.use(suggestionRoutes);
 app.use(fridgeRoutes);
-app.use(pricingRoutes);
 app.use(receiptRoutes);
 app.use(ingredientAvailabilityRoutes);
 

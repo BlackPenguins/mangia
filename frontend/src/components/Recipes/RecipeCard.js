@@ -7,7 +7,7 @@ import NewArrivalTag from './NewArrivalTag';
 import { useThumbnailBackgroundStyle } from './RecipeRow';
 import { TZDate } from '@date-fns/tz';
 import { useMemo, useState } from 'react';
-import { Heart, Tag } from 'react-feather';
+import { Tag } from 'react-feather';
 
 const RecipeCard = ({ recipe, isMade, isSkipped, skipReason, isLeftovers, bottomButtons, isMenu }) => {
 	let recipeName = '';

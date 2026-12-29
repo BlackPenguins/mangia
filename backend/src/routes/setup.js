@@ -97,10 +97,11 @@ router.post('/api/setup/createTable/recipeTag', (req, res) => {
 
 const pool = getPool();
 
-export const simpleDBQuery = (label, sql, res) => {
+export const simpleDBQuery = (label, sql, _res) => {
 	return new Promise((resolve, reject) => {
 		pool.query(sql, (error, result) => {
 			if (error) {
+				console.log( "Error occurred running a simple query for", label );
 				return reject(error.sqlMessage);
 			} else {
 				return resolve(result);

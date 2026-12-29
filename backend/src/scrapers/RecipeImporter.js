@@ -1,6 +1,6 @@
 import { deleteIngredientsByRecipeID, insertIngredient } from  '#root/database/ingredient.js';
 import { selectAllIngredientTags } from '#root/database/ingredientTags.js';
-import { deleteRecipe, insertImportFailureURL, insertRecipe, selectRecipeByName, updateRecipe } from  '#root/database/recipes.js';
+import { deleteRecipe, insertImportFailureURL, insertRecipe, selectRecipeByName } from  '#root/database/recipes.js';
 import { deleteStepGroupByRecipeID, insertStepGroup } from '#root/database/stepGroup.js';
 import { deleteThumbnailsForRecipe } from '#root/database/thumbnails.js';
 import { resizeThumbnail, THUMBNAIL_DIRECTORY } from '#root/routes/recipes.js';
@@ -8,9 +8,6 @@ import { scrape } from '#root/scrapers/ScraperFactory.js';
 import fs from "fs";
 import https from "https";
 import path from "path";
-
-export const INGREDIENT_REGEX =         /^\s*(\d+(?:\/\d+)?(?:\s+\d+\/\d+)?)\s*(cups?|c|teaspoons?|tsp|tablespoons?|tbsp|pounds?|lbs?|ounces?|oz)?\s+(.+)$/i;
-export const INGREDIENT_EXTRACT_REGEX = /([\d\/\s]+)\s*(cup|c|teaspoon|tablespoon|tbsp|pound|ounce|tsp|oz|lb|tb)?(?:s)?\s+/i;
 
 export const importRecipe = async (url, replaceRecipeID) => {
 
@@ -128,14 +125,13 @@ const createRecipe = async (recipe, url) => {
 
 const downloadImage = (url, filePath) => {
   return new Promise((resolve) => {
-	let parsedUrl;
-    try {
-      parsedUrl = new URL(url); // will throw on invalid URL
-    } catch (err) {
-      console.log(`Invalid Download Image URL: ${url}`);
-      resolve(null);
-      return;
-    }
+    // try {
+    //   const parsedUrl = new URL(url); // will throw on invalid URL
+    // } catch (err) {
+    //   console.log(`Invalid Download Image URL: ${url}`);
+    //   resolve(null);
+    //   return;
+    // }
 
     https.get(url, (res) => {
       if (res.statusCode !== 200) {
@@ -151,7 +147,7 @@ const downloadImage = (url, filePath) => {
         file.close(() => resolve(filePath));
       });
 
-      file.on("error", (err) => {
+      file.on("error", () => {
         fs.unlink(filePath, () => resolve(null));
       });
     }).on("error", (err) => {
@@ -226,7 +222,7 @@ export const parseIngredient = (ingredientLine) => {
 		isMissingUnits,
 		unitType
 	};
-}
+};
 
 export const UNIT_TYPE = Object.freeze({
 	Volume: 'volume',
@@ -262,7 +258,7 @@ export const convertFractionToDecimal = (quantity) => {
 		// Too many numbers
 		return null;
 	}
-}
+};
 
 export const consolidateIngredients = (ingredients) => {
 	const finalIngredients = [];
@@ -288,13 +284,14 @@ export const consolidateIngredients = (ingredients) => {
 			} else {
 				finalIngredients[foundTotalIndex].teaspoonQuantity += ingredient.teaspoonQuantity;
 				finalIngredients[foundTotalIndex].recipeCount++;
-				finalIngredients[foundTotalIndex].recipeNames += `, ${ingredient.recipeName}`
+				finalIngredients[foundTotalIndex].recipeNames += `, ${ingredient.recipeName}`;
 			}
 		}
 	}
 
 	return finalIngredients;
-}
+};
+
 export const getTeaspoonQuantity = (decimalQuantity, unit) => {
 	let conversionRate = 0;
 	let unitType;
@@ -363,7 +360,7 @@ export const getTeaspoonQuantity = (decimalQuantity, unit) => {
 	return {
 		unitType,
 		teaspoonQuantity: convertedQuantity
-	}
+	};
 };
 
 export const getDecimal = (amount, mustBeFraction) => {
@@ -557,7 +554,7 @@ export const getSummarizedIngredientQuantity = (finalIngredient) => {
 		const fractionDisplay = getFractionForDisplay(finalIngredient.teaspoonQuantity);
 		return fractionDisplay + "";
 	}
-}
+};
 
 export const createIngredients = async (recipeID, recipe, tagCache) => {
 	try {
@@ -570,7 +567,7 @@ export const createIngredients = async (recipeID, recipe, tagCache) => {
 
 					// TODO: Remove unrelated words to create a record in ITEM table, which is used to aggregate the same ingredients and add them together
 					// Phase 1 will just be listing the ingredients in the shopping list though
-					const unrelatedWords = ['diced', 'crushed', 'chopped', 'finely', 'grated', 'beaten', 'sliced', 'freshly', 'ground'];
+					const _unrelatedWords = ['diced', 'crushed', 'chopped', 'finely', 'grated', 'beaten', 'sliced', 'freshly', 'ground'];
 					formattedIngredient = formattedIngredient.replace('0.25', '1/4');
 					formattedIngredient = formattedIngredient.replace('0.5', '1/2');
 					formattedIngredient = formattedIngredient.replace('0.75', '3/4');
@@ -611,14 +608,14 @@ export const createIngredients = async (recipeID, recipe, tagCache) => {
 									// The longest ingredient wins
 									longestIngredientTagLength = sizeOfCurrentTag;
 									longestIngredientTagID = ingredientTag.IngredientTagID;
-									console.log("Largest Ingredient Tag So Far", {longestIngredientTagLength, longestIngredientTagID})
+									console.log("Largest Ingredient Tag So Far", {longestIngredientTagLength, longestIngredientTagID});
 								}
 							}
 						}
 
 						if( longestIngredientTagID > 0 ) {
 							// Create the auto tag the longest ingredient
-							console.log("Inserting Largest Tag", {longestIngredientTagID})
+							console.log("Inserting Largest Tag", {longestIngredientTagID});
 							ingredientToInsert.IngredientTagID = longestIngredientTagID;
 						}
 					}
@@ -636,8 +633,6 @@ export const createIngredients = async (recipeID, recipe, tagCache) => {
 
 export const createSteps = async (recipeID, recipe) => {
 	try {
-		const re = /([\d\/]+\s\w+)\s+(.*)/;
-
 		for (const stepGroup of recipe.stepGroups) {
 			if (stepGroup) {
 				const cleanStep = stepGroup.steps.replaceAll("&nbsp;", "");

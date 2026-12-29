@@ -38,6 +38,8 @@
   },
   "devDependencies": {
     "eslint": "^9.39.3",
+    "globals": "^17.15.1",
+    "knip": "^6.59.0",
     "vitest": "^4.1.7"
   }
 }

@@ -111,7 +111,7 @@ export const addTag = (recipeID, tagID) => {
 
 export const deleteTag = (recipeID, tagID) => {
 	return new Promise((resolve, reject) => {
-		pool.query('DELETE FROM RECIPE_TAG WHERE RecipeID = ? AND TagID = ?', [recipeID, tagID], (error, result) => {
+		pool.query('DELETE FROM RECIPE_TAG WHERE RecipeID = ? AND TagID = ?', [recipeID, tagID], (error) => {
 			if (error) {
 				return reject(error.sqlMessage);
 			} else {

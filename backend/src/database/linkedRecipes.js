@@ -18,7 +18,8 @@ export const insertLink = (Recipe1ID, Recipe2ID) => {
 	const newLink = {
 		Recipe1ID,
 		Recipe2ID,
-	}
+	};
+	
 	return new Promise((resolve, reject) => {
 		pool.query('INSERT INTO LINKED_RECIPES SET ?', newLink, (error, result) => {
 			if (error) {

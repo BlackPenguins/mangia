@@ -25,7 +25,6 @@ const Tag = ({ recipeID }) => {
 	const fetchRecipeTags = useCallback(async () => {
 		const response = await fetch(`/api/recipes/${recipeID}/tags`);
 		const data = await response.json();
-		console.log('Retrieved Recipe Tags from Server', data);
 		setRecipeTags(data);
 	}, [recipeID]);
 

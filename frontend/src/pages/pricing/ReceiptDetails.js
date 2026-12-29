@@ -103,8 +103,6 @@ const ReceiptDetails = () => {
 		scanReceipts();
 	};
 
-	console.log("PRICER", stagedPricingData);
-	
 	const fetchStores = useCallback(async () => {
 		const response = await fetch('/api/stores', {
 			method: 'GET',
@@ -130,7 +128,6 @@ const ReceiptDetails = () => {
 		if( storeID ) {
 			setCurrentStoreID(storeID);
 		}
-		console.log("DATA", data);
 	}, [receiptID]);
 
 	useEffect( () => {
@@ -154,7 +151,6 @@ const ReceiptDetails = () => {
 						type='select'
 						onChange={(e) => {
 							const val = e.target.value;  
-							console.log("V", val);
 							setCurrentStoreID(val);
 						}}
 						value={currentStoreID}
@@ -195,7 +191,6 @@ const ReceiptSection = ({receiptPackage, stagePrice, unStagePrice}) => {
 		return <div>Loading {receiptPackage.processingType}...</div>;
 	}
 
-	console.log("AB", receiptPackage);
 	const imagePath = receiptPackage.imagePath.replace("images/receipts/", "");
 	// eslint-disable-next-line no-undef
 	const image = `http://${process.env.REACT_APP_HOST_NAME}:6200/receipts/${imagePath}`
@@ -267,14 +262,12 @@ const ReceiptLine = ( { t, stagePrice, unStagePrice }) => {
 
 	const updateHandler = (value) => {
 		stagePrice(t.receiptLineID, value.name, value.id, t.price)
-		console.log("VALUE", value);
 		setTagName(value.name);
 		setTagID(value.id);
 	}
 
-	const removeHandler = (value) => {
+	const removeHandler = () => {
 		unStagePrice(t.receiptLineID, tagName);
-		console.log("VALUE", value);
 		setTagName(null);
 		setTagID(null);
 	}

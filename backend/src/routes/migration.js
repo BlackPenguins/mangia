@@ -264,7 +264,7 @@ const migrationHandler = async (req, res) => {
 				success = false;
 		}
 	} catch( e ) {
-		console.error("ERROR DURING MIGRATION:", e)
+		console.error("ERROR DURING MIGRATION:", e);
 		success = false;
 	}
 

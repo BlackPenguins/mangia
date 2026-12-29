@@ -1,6 +1,5 @@
 import { Store } from '@mui/icons-material';
 import { ChevronRight } from 'react-feather';
-import { Button } from 'reactstrap';
 
 const StoreFilters = ({ stores, selectedStore, setSelectedStore, setCheckedForStore }) => {
 	const handleLink = (store) => {
@@ -35,7 +34,7 @@ const StoreFilters = ({ stores, selectedStore, setSelectedStore, setCheckedForSt
 	);
 };
 
-const StoreRow = ({name, description, handleLink, selectedStore, store}) => {
+const StoreRow = ({name, handleLink, selectedStore, store}) => {
 	
 	const isSelected = selectedStore?.storeID == store?.storeID;
 	const classes = ['store-row'];

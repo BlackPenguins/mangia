@@ -1,11 +1,9 @@
-import { Col, Row } from 'reactstrap';
+import { Row } from 'reactstrap';
 import ShoppingListExtraTableRow from './ShoppingListExtraTableRow';
 import NewItemInput from './NewItemInput';
 import { useAuth } from '@blackpenguins/penguinore-common-ext';
 import { useMemo } from 'react';
-import { List } from 'react-feather';
-import { FormatListBulleted, ListAlt, ListAltOutlined, ListAltRounded, ListAltSharp, ListAltTwoTone, ListRounded, ListSharp, ViewList, ViewListOutlined, ViewListRounded } from '@mui/icons-material';
-import { ListItemButton } from '@mui/material';
+import { ViewListRounded } from '@mui/icons-material';
 
 const ShoppingListExtraTable = ({ rows, showCheckedItems, isWishlist, fetch, handleSwapButton }) => {
 	const authContext = useAuth();

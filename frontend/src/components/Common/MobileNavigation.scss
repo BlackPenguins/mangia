@@ -8,10 +8,20 @@
         bottom: 0;
         left: 0;
         right: 0;
-        height: 64px;
+        
+        // box-sizing: border-box;
+        // height: calc(64px + env(safe-area-inset-bottom));
+        // min-height: calc(64px + env(safe-area-inset-bottom));
 
+        // Prevents the bottom nav from shrinking when scrolling up and down
+        height: 64px;
         min-height: 64px;
-        padding-bottom: env(safe-area-inset-bottom);
+        max-height: 64px;
+
+        box-sizing: border-box;
+        
+        padding: 0;
+        transform: none;
 
         display: flex;
         align-items: center;
@@ -45,6 +55,16 @@
             }
 
             color: #555;
+
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.2;
+
+            svg {
+                width: 22px;
+                height: 22px;
+                flex-shrink: 0;
+            }
         }
     }
 }

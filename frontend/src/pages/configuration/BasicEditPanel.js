@@ -16,7 +16,6 @@ const BasicEditPanel = ({ label, apiFetch, apiInsert, apiUpdate, idColumn, Addit
 		});
 		const data = await response.json();
 		const fetchedItems = data;
-		console.log('FETCHED', fetchedItems);
 		setItems(fetchedItems);
 	}, [apiFetch]);
 

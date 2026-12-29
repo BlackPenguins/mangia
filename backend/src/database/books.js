@@ -14,7 +14,7 @@ export const selectBookByID = (bookID) => {
 	});
 };
 
-export const selectAllBooks = (newBook) => {
+export const selectAllBooks = () => {
 	return new Promise((resolve, reject) => {
 		pool.query('SELECT * FROM BOOK', (error, result) => {
 			if (error) {

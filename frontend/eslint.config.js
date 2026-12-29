@@ -30,6 +30,7 @@ export default [
       "react/prop-types": "off",
       "array-callback-return": "warn",
       "no-unused-vars": "warn",
+      "no-unused-private-class-members": "warn",
       "no-undef": "error",
     },
     settings: {

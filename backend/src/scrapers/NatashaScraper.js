@@ -1,6 +1,5 @@
 import * as cheerio from 'cheerio';
 import Recipe from './Recipe.js';
-import { raw } from 'mysql';
 
 // https://github.com/julianpoy/RecipeClipper - Attempts to do a catch-all scraper for all websites using algorithms and AI learning
 // https://github.com/jadkins89/Recipe-Scraper - Scrapes by creating profiles for each website and CSS selectors

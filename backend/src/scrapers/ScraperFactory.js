@@ -19,7 +19,7 @@ export const scrape = async (url) => {
 	
 	let recipeObj = {
 		success: false,
-	}
+	};
 
 
 	console.log('=== Running through all scrapers...');

@@ -2,18 +2,6 @@ import { getPool } from './utils.js';
 
 const pool = getPool();
 
-export const selectByGroup = (ingredientTagID) => {
-	return new Promise((resolve, reject) => {
-		pool.query(`SELECT StoreID, IsAvailable, COUNT(IsAvailable) FROM INGREDIENT_AVAILABILITY WHERE IngredientTagID = ? GROUP BY StoreID, IsAvailable`,[ingredientTagID], (error, result) => {
-			if (error) {
-				return reject(error.sqlMessage);
-			} else {
-				return resolve(result);
-			}
-		});
-	});
-};
-
 export const selectLatestByStore = (ingredientTagID) => {
 	return new Promise((resolve, reject) => {
 		pool.query(`SELECT t.* FROM INGREDIENT_AVAILABILITY t

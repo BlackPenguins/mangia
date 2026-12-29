@@ -1,5 +1,4 @@
 import { Eye, Tag } from 'react-feather';
-import { FormGroup, Input, Label } from 'reactstrap';
 
 const ShoppingListControls = ({ showCheckedItems, setShowCheckedItems, showPrices, setShowPrices }) => {
 	return (

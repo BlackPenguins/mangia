@@ -1,7 +1,6 @@
 import express from 'express';
 import { checkAdminMiddleware } from './auth.js';
 import { deleteFridge, insertFridge, selectAllFridge } from  '#root/database/fridge.js';
-import { selectIngredientTagByName } from  '#root/database/ingredientTags.js';
 
 const getFridgeHandler = (req, res) => {
 	const selectPromise = selectAllFridge();
@@ -19,8 +18,8 @@ const getFridgeHandler = (req, res) => {
 const addToFridgeHandler = async (req, res) => {
 	let tagID = req.body.id;
 
+	console.log("Incoming add to fridge", req.body);
 
-	console.log("Incoming add to fridge", req.body)
 	// We can pass an object as long as the properties of the object match the column names in the DB table
 	const insertPromise = insertFridge({ IngredientTagID: tagID });
 

@@ -4,7 +4,7 @@ import { deleteMenu, insertMenu, selectByWeekID, selectMenuByDay, selectMenuByMe
 import { checkAdminMiddleware } from './auth.js';
 import { addIngredientsToRecipe, addIngredientTags, addThumbnailsAndTags, addThumbnailsAndTagsToSingleRecipe } from './recipes.js';
 import { getOrInsertWeek, getWeekByID } from  '#root/database/week.js';
-import { selectAllSuggestions, selectTwoSuggestions } from  '#root/database/suggestions.js';
+import { selectTwoSuggestions } from  '#root/database/suggestions.js';
 import { selectAllFridge } from  '#root/database/fridge.js';
 import { selectIngredientTagsByRecipeID } from  '#root/database/ingredientTags.js';
 import { differenceInDays } from 'date-fns';
@@ -478,7 +478,7 @@ const getWeightedRecipes = async (recipes) => {
 	// });
 
 	return { totalWeight, sortedRecipes };
-}
+};
 
 
 const getRandomWeightedRecipe = async (recipes, amountToPick) => {
@@ -603,7 +603,7 @@ export const testAuditHandler = async (req, res) => {
 	const pickedRecipes = await getRandomWeightedRecipe(recipes, 7);
 
 	res.status(200).json({ pickedRecipes });
-}
+};
 
 const router = express.Router();
 

@@ -47,7 +47,6 @@ export const PriceInput = ({ ingredientTagID, prices, store, tokenFromStorage })
 			IngredientTagID: ingredientTagID,
 		};
 
-		console.log('Inserting price', body);
 		const response = await fetch(`/api/stores/prices`, {
 			method: 'PUT',
 			body: JSON.stringify(body),

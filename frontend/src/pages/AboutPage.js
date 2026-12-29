@@ -16,7 +16,7 @@ const AboutPage = () => {
 				<div className='change-log'>
 					<h3>Version 8 (12/29/2026)</h3>
 					<ul>
-						<li>UI redesign with ChatGPT. Showed it my old UI and asked for a "modern upgrade" and CSS. This is a personal project and I'm not spending money on a graphic designer, otherwise I'm against AI in programming.</li>
+						<li>UI redesign with ChatGPT. Showed it my old UI and asked for a &quot;modern upgrade&quot; and CSS. This is a personal project and I&apos;m not spending money on a graphic designer, otherwise I&apos;m against AI in programming.</li>
 					</ul>
 					<h3>Version 7 (06/28/2026)</h3>
 					<ul>

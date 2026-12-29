@@ -16,7 +16,6 @@ const FilteredRecipes = (({ inputRef, CardType, layoutClass, onClickHandler, cat
 		const response = await fetch('/api/recipes');
 		const data = await response.json();
 		if (response.status === 200) {
-			console.log('Retrieved Recipes from Server', data);
 			const activeData = data.filter((r) => r.IsActive);
 
 			setAllRecipes(data);

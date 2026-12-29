@@ -15,7 +15,6 @@ export const selectAllFridge = () => {
 };
 
 export const insertFridge = (newTag) => {
-	console.log("NEW FRIDGE", newTag)
 	return new Promise((resolve, reject) => {
 		pool.query('INSERT INTO FRIDGE SET ?', newTag, (error, result) => {
 			if (error) {

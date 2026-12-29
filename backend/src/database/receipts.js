@@ -2,7 +2,7 @@ import { getPool } from './utils.js';
 
 const pool = getPool();
 
-export const selectAllReceipts = (newBook) => {
+export const selectAllReceipts = () => {
     return new Promise((resolve, reject) => {
         pool.query('SELECT * FROM RECEIPTS ORDER BY ReceiptID DESC', (error, result) => {
             if (error) {
@@ -26,10 +26,11 @@ export const selectReceipt = (receiptID) => {
     });
 };
 
-export const insertReceipt = (newBook) => {
+export const insertReceipt = () => {
     const newReceipt = {
 		Date: new Date(),
-    }
+    };
+    
     return new Promise((resolve, reject) => {
         pool.query('INSERT INTO RECEIPTS SET ?', newReceipt, (error, result) => {
             if (error) {

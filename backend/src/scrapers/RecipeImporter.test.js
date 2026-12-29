@@ -234,7 +234,7 @@ describe("RecipeImporter", () => {
                 expect(getSummarizedIngredientQuantity({ unitType: UNIT_TYPE.Volume, teaspoonQuantity: 9 })).toEqual("3 tablespoon");
                 expect(getSummarizedIngredientQuantity({ unitType: UNIT_TYPE.Volume, teaspoonQuantity: 11 })).toEqual("4 tablespoon");
             });
-        })
+        });
 
         describe('weight - imperial', () => {
             it("finds the closest fraction, exactly a pound", () => {
@@ -267,7 +267,7 @@ describe("RecipeImporter", () => {
                 expect(getSummarizedIngredientQuantity({ unitType: UNIT_TYPE.Weight_Imperial, teaspoonQuantity: 8 })).toEqual("8 ounces");
                 expect(getSummarizedIngredientQuantity({ unitType: UNIT_TYPE.Weight_Imperial, teaspoonQuantity: 15 })).toEqual("15 ounces");
             });
-        })
+        });
 
         describe('weight - metric', () => {
             it("finds the closest fraction, exactly a kg", () => {
@@ -299,7 +299,7 @@ describe("RecipeImporter", () => {
                 expect(getSummarizedIngredientQuantity({ unitType: UNIT_TYPE.Weight_Metric, teaspoonQuantity: 800 })).toEqual("800 grams");
                 expect(getSummarizedIngredientQuantity({ unitType: UNIT_TYPE.Weight_Metric, teaspoonQuantity: 900 })).toEqual("900 grams");
             });
-        })
+        });
     });
 
     describe("consolidateIngredients", () => {
@@ -471,7 +471,7 @@ describe("RecipeImporter", () => {
             expect(ing[1].unitType).toEqual("volume");
         });
 
-         it("does not combine two ingredients that are metric and imperial weight unit types", () => {
+        it("does not combine two ingredients that are metric and imperial weight unit types", () => {
             const ing = consolidateIngredients([
                 {
                     tagName: 'beef',
@@ -578,7 +578,7 @@ describe("RecipeImporter", () => {
                 unitType: expectedUnitType
             });
         }
-    }
+    };
 
     const assertExtracted = (result, expectedQuantity, expectedUnit, expectedIngredient, expectedDecimalQuantity, expectedTeaspoonQuantity, expectedUnitType, expectedMissingUnits = false) => {
         expect(result).toEqual({
@@ -590,5 +590,5 @@ describe("RecipeImporter", () => {
             isMissingUnits: expectedMissingUnits,
             unitType: expectedUnitType
         });
-    }
+    };
 });

@@ -14,18 +14,6 @@ export const selectAllTags = () => {
 	});
 };
 
-export const selectTagByName = (tagName) => {
-	return new Promise((resolve, reject) => {
-		pool.query('SELECT * FROM TAG where Name = ?', [tagName], (error, result) => {
-			if (error) {
-				return reject(error.sqlMessage);
-			} else {
-				return resolve(result);
-			}
-		});
-	});
-};
-
 export const insertTag = (newTag) => {
 	return new Promise((resolve, reject) => {
 		pool.query('INSERT INTO TAG SET ?', newTag, (error, result) => {

@@ -3,7 +3,7 @@ import multer from 'multer';
 import { checkAdminMiddleware } from './auth.js';
 import fs from 'fs';
 import { insertReceipt, selectAllReceipts, selectReceipt, updateReceiptProcessed, updateReceiptStore } from '#root/database/receipts.js';
-import Tesseract, { createWorker } from 'tesseract.js';
+import { createWorker } from 'tesseract.js';
 import sharp from 'sharp';
 import path from 'path';
 import { selectIngredientTagByReceiptLineMatch } from '#root/database/ingredientTags.js';
@@ -65,7 +65,7 @@ const getReceiptHandler = (req, res) => {
 };
 
 
-const extractInformationFromReceipt = async (receiptID) => {
+const extractInformationFromReceipt = async (res, receiptID) => {
     console.log("Extracting receipt information..." );
 
 	const inputDirectory = `./images/receipts/`;
@@ -73,7 +73,7 @@ const extractInformationFromReceipt = async (receiptID) => {
 
     const receiptPackage = await scanAndAnalyzeReceipt(inputPath);
 
-    const inputPathPostProcessed = await createPostProcessedImage(inputPath);
+    const inputPathPostProcessed = await createPostProcessedImage(res, inputPath);
     const receiptPackagePostProcessed = await scanAndAnalyzeReceipt(inputPathPostProcessed);
 
     return { receiptPackage, receiptPackagePostProcessed };
@@ -88,8 +88,6 @@ const scanAndAnalyzeReceipt = async (inputPath) => {
         store: null,
         imagePath: inputPath
     };
-
-    let progress = 0;
 
     const worker = await createWorker('eng', 1, {
 		// logger: (m) => {
@@ -110,9 +108,9 @@ const scanAndAnalyzeReceipt = async (inputPath) => {
     await applyIngredientTags(receiptPackage);
     
     return receiptPackage;
-}
+};
 
-const createPostProcessedImage = async (inputPath) => {
+const createPostProcessedImage = async (res, inputPath) => {
     console.log( "Creating a post-processed image..." );
     const processedDirectory = './images/receipts/processed';
     const filename = inputPath.substring( inputPath.lastIndexOf("/") + 1);
@@ -138,7 +136,7 @@ const createPostProcessedImage = async (inputPath) => {
     }
 
     return outputPath;
-}
+};
 
 
 const applyIngredientTags = async (receiptPackage) => {
@@ -155,7 +153,7 @@ const applyIngredientTags = async (receiptPackage) => {
             receiptPackage.matchesFound++;
         }
     }
-}
+};
 
 const saveReceiptHandler = async (req, res) => {
     const pricingData =  req.body.pricingData;
@@ -178,11 +176,11 @@ const saveReceiptHandler = async (req, res) => {
     }
 
     res.status(200).json({success: true });
-}
+};
 
 const scanReceiptHandler = async (req, res) => {
     const receiptID =  req.body.receiptID;
-    const { receiptPackage, receiptPackagePostProcessed } = await extractInformationFromReceipt(receiptID);
+    const { receiptPackage, receiptPackagePostProcessed } = await extractInformationFromReceipt(res, receiptID);
 
     const originalIsBest = receiptPackage.matchesFound > receiptPackagePostProcessed.matchesFound;
 
@@ -263,7 +261,7 @@ const analyzeReceiptLines = async (receiptPackage) => {
             }
         }
     }
-}
+};
 
 const handleUpload = async (req, res) => {
     res.status(200).json({ success: true });

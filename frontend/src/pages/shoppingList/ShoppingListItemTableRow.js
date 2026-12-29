@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Col, Input, Row } from 'reactstrap';
+import { Col, Input, Row } from 'reactstrap';
 import PriceInput from './PriceInput';
 import { useAuth } from '@blackpenguins/penguinore-common-ext';
 import { ProductionQuantityLimits } from '@mui/icons-material';
@@ -11,9 +11,7 @@ const BUTTON_WIDTH = 1;
 const STORE_PRICES_SECTION_WIDTH = 12;
 
 const MOBILE_CHECKBOX_WIDTH = 1;
-const MOBILE_NAME_WIDTH = 9;
 const MOBILE_RECIPE_COUNT_WIDTH = 1;
-const MOBILE_BUTTON_WIDTH = 1;
 const MOBILE_STORE_PRICES_SECTION_WIDTH = 12;
 
 const ShoppingListTableRow = ({
@@ -148,7 +146,7 @@ const OutOfStockButton = ({markIngredientAvailabilityHandler, selectedStore, ing
 	}
 
 	return (
-		<span className='out-of-stock-btn item-action' color='link' inline onClick={() => handleOutOfStockButton(ingredient.ingredientTagID)}>
+		<span className='out-of-stock-btn item-action' color='link' onClick={() => handleOutOfStockButton(ingredient.ingredientTagID)}>
 			<ProductionQuantityLimits />
 		</span>
 	)

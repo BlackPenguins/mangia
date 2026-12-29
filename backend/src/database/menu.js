@@ -105,7 +105,7 @@ export const deleteWithRecipeID = (recipeID) => {
 	});
 };
 
-export const selectAllMenuDay = (day) => {
+export const selectAllMenuDay = () => {
 	return new Promise((resolve, reject) => {
 		pool.query('SELECT * FROM MENU_DAY', (error, result) => {
 			if (error) {

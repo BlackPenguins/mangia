@@ -10,7 +10,7 @@ import Jimp from "jimp";
 import fileType from "file-type";
 
 import { deleteWithRecipeID, selectByRecipeID } from  '#root/database/menu.js';
-import { insertTag, selectAllTags, selectTagByName } from  '#root/database/tags.js';
+import { insertTag } from  '#root/database/tags.js';
 
 import fs from 'fs';
 import { checkAdminMiddleware } from './auth.js';
@@ -156,7 +156,7 @@ export const addThumbnailsAndTagsToSingleRecipe = async (recipe) => {
 		thumbnails,
 		tags,
 		...recipe,
-	}
+	};
 };
 
 export const addThumbnailsAndTags = async (recipes) => {
@@ -221,7 +221,7 @@ export const addIngredientTags = async (recipe) => {
 		ingredientTags,
 		...recipe,
 	};
-}
+};
 
 
 const getAllRecipes = async (req, res) => {
@@ -230,7 +230,7 @@ const getAllRecipes = async (req, res) => {
 		const allRecipes = await addThumbnailsAndTags(recipesFromDB);
 
 		res.status(200).json(allRecipes);
-	} catch (e) {
+	} catch (_e) {
 		res.status(200).json({ success: false });
 	}
 };
@@ -241,7 +241,7 @@ const importRecipeProcessor = async (req, res) => {
 	try {
 		const importResponse = await importRecipe(url, replaceRecipeID);
 		res.status(200).json(importResponse);
-	} catch (e) {
+	} catch (_e) {
 		res.status(200).json({ success: false });
 	}
 };
@@ -282,7 +282,7 @@ export const resizeThumbnail = async (res, recipeID, sourceDirectory, beforeImag
 	const buffer = fs.readFileSync(beforeImageFile);
 	
 	if( buffer.length === 0) {
-		console.log("File had no content.")
+		console.log("File had no content.");
 		return;
 	}
 
@@ -527,11 +527,9 @@ const updateRecipeProcessor = async (req, res) => {
 		updatedRecipe.url = req.body.url;
 	}
 
-	let recipe = null;
-
 	if (Object.keys(updatedRecipe).length) {
 		console.log(` Update Recipe for ${recipeID}`, updatedRecipe);
-		recipe = await updateRecipe(updatedRecipe, recipeID);
+		await updateRecipe(updatedRecipe, recipeID);
 	}
 
 	await updateStepsAndIngredients(req.body.ingredients, req.body.stepGroups, recipeID);
@@ -574,7 +572,7 @@ const updateIngredientProcessor = async (req, res) => {
 
 	// Update the ingredient with the tag
 	console.log(` Update Ingredient for ${ingredientID}`, updatedIngredient);
-	const recipe = await updateIngredient(updatedIngredient, ingredientID);
+	await updateIngredient(updatedIngredient, ingredientID);
 
 	await validateAndUpdateMissingUnits(ingredientID);
 	res.status(200).json({ success: true, updatedIngredient });
@@ -595,7 +593,8 @@ const validateAndUpdateMissingUnits = async(ingredientID) => {
 
 	await updateIngredient(updatedIngredient, ingredientID);
 
-}
+};
+
 const addIngredientProcessor = async (req, res) => {
 	const name = req.body.name;
 	const recipeID = req.params.recipeID;
@@ -604,6 +603,7 @@ const addIngredientProcessor = async (req, res) => {
 		Name: name,
 		RecipeID: recipeID,
 	};
+	
 	console.log(`Incoming Insert Ingredient for`, newIngredient);
 
 	await insertIngredient(newIngredient);
@@ -659,7 +659,7 @@ const referenceStorageEngine = multer.diskStorage({
 
 const uploadImportFile = multer({ storage: referenceStorageEngine, limits: { fileSize: '50MB' } });
 
-const uploadOCR = (req, res) => {
+const uploadOCR = (req, _res) => {
 	console.log('FILE', req.file.filename);
 	Tesseract.recognize(`./images/${req.file.filename}`, 'eng', { logger: (m) => console.log(m) }).then(({ data: { text } }) => {
 		console.log(text);

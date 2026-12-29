@@ -36,7 +36,6 @@ const useFetchTags = (excludedTagIDs) => {
 		};
 
 		if( !fetchPromise ) {
-			console.log("Fetching tags - first time")
 			fetchPromise = fetch('/api/ingredientTags', {
 				method: 'GET',
 				headers: {
