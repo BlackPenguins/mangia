@@ -1,5 +1,4 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
-import './App.css';
 import Header from './components/Common/Header';
 import NotFoundPage from './pages/NotFound.Page';
 import HomePage from './pages/HomePage';
