@@ -28,18 +28,21 @@
     "html-entities": "^2.6.0",
     "http-proxy-middleware": "^2.0.6",
     "jimp": "^0.22.12",
-    "multer": "^1.4.5-lts.1",
+    "multer": "2.0.1",
     "mysql": "^2.18.1",
     "nodemon": "^2.0.22",
     "sha": "^3.0.0",
     "sha.js": "^2.4.11",
-    "sharp": "^0.34.1",
+    "sharp": ">=0.35.5",
     "tesseract.js": "^5.0.3"
   },
   "devDependencies": {
     "eslint": "^9.39.3",
     "globals": "^17.15.1",
     "knip": "^6.59.0",
-    "vitest": "^4.1.7"
+    "vite": ">=8.1.7",
+    "proxy-addr": ">=2.0.8",
+    "cross-spawn": ">=7.1.1",
+    "flatted": ">=3.4.2"
   }
 }
