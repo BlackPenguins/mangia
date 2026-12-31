@@ -28,7 +28,7 @@
     "html-entities": "^2.6.0",
     "http-proxy-middleware": "^2.0.6",
     "jimp": "^0.22.12",
-    "multer": "2.0.1",
+    "multer": ">=2.5.0",
     "mysql": "^2.18.1",
     "nodemon": "^2.0.22",
     "sha": "^3.0.0",
@@ -43,6 +43,12 @@
     "vite": ">=8.1.7",
     "proxy-addr": ">=2.0.8",
     "cross-spawn": ">=7.1.1",
-    "flatted": ">=3.4.2"
+    "flatted": ">=3.4.2",
+    "parse5": ">=8.1.1",
+    "semver": ">=7.8.6",
+    "domutils": ">=4.1.0",
+    "qs": ">=6.16.1",
+    "css-what": ">=8.1.0",
+    "file-type": ">=21.3.1"
   }
 }
