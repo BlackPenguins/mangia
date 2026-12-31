@@ -66,7 +66,7 @@ const updateSuggestionHandler = (req, res) => {
 		update.ExpirationDate = todaysDate;
 	}
 
-	console.log(`Updating Suggestion [${suggestionID}]`, update);
+	console.log(`Updating Suggestion [%s] %s`, suggestionID, update);
 
 	// We can pass an object as long as the properties of the object match the column names in the DB table
 	const insertPromise = updateSuggestion(suggestionID, update);

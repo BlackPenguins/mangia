@@ -63,7 +63,6 @@ const insertPriceHandler = (req, res) => {
 
 	insertPromise.then(
 		(result) => {
-			console.log('RETUN', result);
 			res.status(200).json({ success: true, ingredientTagPriceID: result.id });
 		},
 		(error) => {
@@ -109,7 +108,7 @@ const updateStoreHandler = (req, res) => {
 		update.Color2 = color2;
 	}
 
-	console.log(`Updating Store [${storeID}]`, update);
+	console.log(`Updating Store [%s] %s`, storeID, update);
 
 	// We can pass an object as long as the properties of the object match the column names in the DB table
 	const insertPromise = updateStore(storeID, update);

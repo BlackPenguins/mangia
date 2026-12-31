@@ -5,9 +5,9 @@ import { deleteIngredient, deleteIngredientsByRecipeID, insertIngredient, select
 
 import Tesseract, { createWorker } from 'tesseract.js';
 import multer from 'multer';
-import Jimp from "jimp";
+import { Jimp } from "jimp";
 
-import fileType from "file-type";
+import { fileTypeFromBuffer } from "file-type";
 
 import { deleteWithRecipeID, selectByRecipeID } from  '#root/database/menu.js';
 import { insertTag } from  '#root/database/tags.js';
@@ -249,15 +249,15 @@ const importRecipeProcessor = async (req, res) => {
 const uploadImage = async (req, res) => {
 	const recipeID = req.params.recipeID;
 	const isPrimary = req.body.isPrimary;
-	console.log(`Upload a thumbnail for recipe ${recipeID}]`);
+	console.log(`Upload a thumbnail for recipe %s`, recipeID);
 
 	let success = false;
 	if (req.file) {
 		const beforeImageFileName = req.file.filename;
 		const afterImageFileName = beforeImageFileName.replace(LARGE_PREFIX, '');
 
-		console.log(`Before Image Name [${beforeImageFileName}] Primary [${isPrimary}]`);
-		console.log(`After Image Name [${afterImageFileName}]`);
+		console.log(`Before Image Name [%s] Primary [%s]`, beforeImageFileName, isPrimary);
+		console.log(`After Image Name [%s]`, afterImageFileName);
 
 		if( isPrimary == "true") {
 	 		await deletePrimaryThumbnail(recipeID);
@@ -286,7 +286,7 @@ export const resizeThumbnail = async (res, recipeID, sourceDirectory, beforeImag
 		return;
 	}
 
-	const type = await fileType.fromBuffer(buffer);
+	const type = await fileTypeFromBuffer(buffer);
 
 	if( !type || type?.ext === 'webp') {
 		console.log("Could not get file type. Using the original image." );
@@ -303,10 +303,10 @@ export const resizeThumbnail = async (res, recipeID, sourceDirectory, beforeImag
 
 			if( isPrimary == "true" ) {
 				// Lo-res the primary thumbnail
-				image.resize(Jimp.AUTO, 320);
+				image.resize({ w: Jimp.AUTO, h: 320 });
 			}
 
-			await image.writeAsync(afterImageFile);
+			await image.write(afterImageFile);
 
 			fs.unlink(beforeImageFile, (err) => {
 				if (err) {
@@ -317,7 +317,7 @@ export const resizeThumbnail = async (res, recipeID, sourceDirectory, beforeImag
 			await insertThumbnail(recipeID, afterImageFileName, isPrimary);
 			return true;
 		} catch( e ) {
-			console.log("Could not upload image: " + e);
+			console.log("Could not upload image: %s", e);
 			res.status(500).json({ message: "An error has occurred during image upload! " + e.message });
 			return false;
 		}
@@ -327,7 +327,7 @@ export const resizeThumbnail = async (res, recipeID, sourceDirectory, beforeImag
 const uploadAttachment = async (req, res) => {
 	const recipeID = req.params.recipeID;
 
-	console.log(` Update Attachment for ${recipeID}`);
+	console.log(` Update Attachment for %s`, recipeID);
 
 	res.status(200).json('NONE');
 };
@@ -390,7 +390,7 @@ const addTagToRecipe = async (req, res) => {
 		tagName = tag;
 	}
 
-	console.log(`Incoming Add Tag Recipe for ${recipeID}`, req.body);
+	console.log(`Incoming Add Tag Recipe for %s %s`, recipeID, req.body);
 
 	if( isNewValue ) {
 		const createdTag = await insertTag({ Name: tagName });
@@ -429,7 +429,7 @@ const deleteLinkHandler = async (req, res) => {
 
 const deleteThumbnailHandler = (req, res) => {
 	const thumbnailID = req.params.thumbnailID;
-	console.log(`Incoming Delete Thumbnail for ${thumbnailID}`);
+	console.log(`Incoming Delete Thumbnail for %s`, thumbnailID);
 
 	const deleteThumbnailPromise = deleteThumbnail(thumbnailID);
 
@@ -446,7 +446,7 @@ const deleteThumbnailHandler = (req, res) => {
 const removeTagFromRecipe = (req, res) => {
 	const recipeID = req.params.recipeID;
 	const tagID = req.body.tagID;
-	console.log(`Incoming Delete Tag Recipe for ${recipeID}`, req.body);
+	console.log(`Incoming Delete Tag Recipe for %s %s`, recipeID, req.body);
 
 	const deleteTagPromise = deleteTag(recipeID, tagID);
 
@@ -462,7 +462,7 @@ const removeTagFromRecipe = (req, res) => {
 
 const updateRecipeProcessor = async (req, res) => {
 	const recipeID = req.params.recipeID;
-	console.log(`Incoming Update Recipe for ${recipeID}`, req.body);
+	console.log(`Incoming Update Recipe for %s %s`, recipeID, req.body);
 
 	// We need a middleman object so the person using the API can't change whichever columns they want
 	const updatedRecipe = {};
@@ -528,7 +528,7 @@ const updateRecipeProcessor = async (req, res) => {
 	}
 
 	if (Object.keys(updatedRecipe).length) {
-		console.log(` Update Recipe for ${recipeID}`, updatedRecipe);
+		console.log(` Update Recipe for %s %s`, recipeID, updatedRecipe);
 		await updateRecipe(updatedRecipe, recipeID);
 	}
 
@@ -540,7 +540,7 @@ const updateRecipeProcessor = async (req, res) => {
 
 const updateIngredientProcessor = async (req, res) => {
 	const ingredientID = req.params.ingredientID;
-	console.log(`Incoming Update Ingredient for ${ingredientID}`, req.body);
+	console.log(`Incoming Update Ingredient for %s %s`, ingredientID, req.body);
 
 	const ingredientValue = req.body.value;
 	const ingredientTag = req.body?.ingredientTag;
@@ -571,7 +571,7 @@ const updateIngredientProcessor = async (req, res) => {
 	}
 
 	// Update the ingredient with the tag
-	console.log(` Update Ingredient for ${ingredientID}`, updatedIngredient);
+	console.log(` Update Ingredient for %s %s`, ingredientID, updatedIngredient);
 	await updateIngredient(updatedIngredient, ingredientID);
 
 	await validateAndUpdateMissingUnits(ingredientID);
@@ -604,7 +604,7 @@ const addIngredientProcessor = async (req, res) => {
 		RecipeID: recipeID,
 	};
 	
-	console.log(`Incoming Insert Ingredient for`, newIngredient);
+	console.log(`Incoming Insert Ingredient for %s`, newIngredient);
 
 	await insertIngredient(newIngredient);
 	res.status(200).json({ success: true });
@@ -613,7 +613,7 @@ const addIngredientProcessor = async (req, res) => {
 const removeIngredientProcessor = async (req, res) => {
 	const ingredientID = req.params.ingredientID;
 
-	console.log(`Incoming Delete Ingredient for`, ingredientID);
+	console.log(`Incoming Delete Ingredient for %s`, ingredientID);
 
 	await deleteIngredient(ingredientID);
 	res.status(200).json({ success: true });
@@ -657,7 +657,7 @@ const referenceStorageEngine = multer.diskStorage({
 	},
 });
 
-const uploadImportFile = multer({ storage: referenceStorageEngine, limits: { fileSize: '50MB' } });
+const uploadImportFile = multer({ storage: referenceStorageEngine, limits: { fileSize: 25 * 1024 * 1024 } });
 
 const uploadOCR = (req, _res) => {
 	console.log('FILE', req.file.filename);

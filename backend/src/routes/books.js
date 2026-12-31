@@ -54,7 +54,7 @@ const updateBookHandler = (req, res) => {
 		update.Name = bookName;
 	}
 
-	console.log(`Updating Book [${bookID}]`, update);
+	console.log(`Updating Book [%s]`, bookID, update);
 
 	// We can pass an object as long as the properties of the object match the column names in the DB table
 	const insertPromise = updateBook(bookID, update);
