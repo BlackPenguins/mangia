@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth, LoginDisplay } from '@blackpenguins/penguinore-common-ext';
 import useAddRecipeModal from 'components/Settings/useAddRecipeModal';

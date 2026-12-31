@@ -86,7 +86,7 @@ const updateIngredientHandler = (req, res) => {
 		update.Name = ingredientTagName;
 	}
 
-	console.log(`Updating Ingredient Tag [${ingredientTagID}]`, update);
+	console.log(`Updating Ingredient Tag [%s], %s`, ingredientTagID, update);
 
 	// We can pass an object as long as the properties of the object match the column names in the DB table
 	const insertPromise = updateIngredientTag(ingredientTagID, update);
